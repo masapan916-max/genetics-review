@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>遺傳學考前 2 小時衝刺手冊｜Brooker Ch 27–29</title>
+<style>
+  :root {
+    --bg-main: #FAF9F6;
+    --bg-sub: #F4F5F8;
+    --bg-card: #FFFFFF;
+    --primary: #2B2D5C;
+    --primary-mid: #3F3D89;
+    --primary-light: #EFEAFF;
+    --primary-text: #4A3B99;
+    --green-bg: #ECFDF5;
+    --green-border: #A7F3D0;
+    --green-text: #065F46;
+    --orange-bg: #FFF7ED;
+    --orange-border: #FED7AA;
+    --orange-text: #9A3412;
+    --purple-anno: #8B5CF6;
+    --purple-anno-bg: rgba(139, 92, 246, 0.14);
+    --text-main: #1F2937;
+    --text-muted: #4B5563;
+    --border-soft: #E5E7EB;
+    --shadow-sm: 0 2px 6px rgba(43, 45, 92, 0.06);
+    --shadow-md: 0 8px 24px rgba(43, 45, 92, 0.10);
+    --radius: 12px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    font-size: 16px;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Fixed Header */
+  .top-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-sm);
+  }
+  .progress-track { width: 100%; height: 4px; background: var(--bg-sub); }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary-mid), var(--purple-anno)); width: 4.5%; transition: width 0.3s ease; }
+  .header-inner {
+    max-width: 1180px; margin: 0 auto; padding: 8px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 8px; cursor: pointer;
+    font-weight: 800; color: var(--primary); font-size: 1.02rem; text-decoration: none;
+  }
+  .brand-badge {
+    background: var(--primary); color: #fff; font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; font-weight: 700;
+  }
+  .toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tool-btn {
+    border: 1px solid var(--border-soft); background: #fff; color: var(--primary);
+    padding: 6px 10px; border-radius: 8px; font-size: 0.84rem; font-weight: 600;
+    cursor: pointer; transition: all 0.18s; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .tool-btn:hover { background: var(--primary-light); border-color: var(--primary-mid); }
+  .tool-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tool-btn .badge-count {
+    background: var(--purple-anno); color: #fff; font-size: 0.7rem; padding: 1px 6px; border-radius: 99px;
+  }
+
+  /* LocalStorage Warning Banner */
+  #storage-warning {
+    display: none; background: var(--orange-bg); color: var(--orange-text);
+    border-bottom: 1px solid var(--orange-border); padding: 8px 16px; font-size: 0.85rem; text-align: center;
+  }
+
+  /* Main Container */
+  .main-wrap {
+    max-width: 1120px; margin: 72px auto 88px auto; padding: 16px;
+    min-height: calc(100vh - 160px);
+  }
+
+  /* Cards & Sections */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border-soft);
+    border-radius: var(--radius); padding: 20px 22px; margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-title {
+    font-size: 1.12rem; font-weight: 800; color: var(--primary);
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    border-bottom: 2px solid var(--primary-light); padding-bottom: 8px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 820px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .main-wrap { margin-top: 102px; padding: 12px; }
+    .card { padding: 16px; }
+  }
+
+  /* Hero / Basic Info Card */
+  .sec-hero {
+    background: linear-gradient(135deg, #2B2D5C 0%, #3F3D89 100%);
+    color: #fff; border-radius: var(--radius); padding: 22px 24px; margin-bottom: 18px;
+    box-shadow: var(--shadow-md);
+  }
+  .sec-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .sec-code { display: inline-block; background: rgba(255,255,255,0.18); padding: 3px 10px; border-radius: 99px; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; }
+  .sec-title-zh { font-size: 1.48rem; font-weight: 800; line-height: 1.3; }
+  .sec-title-en { font-size: 0.96rem; opacity: 0.88; font-weight: 500; margin-top: 2px; }
+  .sec-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 0.83rem; }
+  .meta-pill { background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 8px; }
+  .priority-3 { background: #F59E0B; color: #1F2937; font-weight: 800; }
+  .priority-2 { background: #A78BFA; color: #1F2937; font-weight: 800; }
+  .priority-1 { background: #CBD5E1; color: #1F2937; font-weight: 700; }
+  .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero-btn {
+    border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.12);
+    color: #fff; padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .hero-btn:hover { background: rgba(255,255,255,0.24); }
+  .hero-btn.done { background: #10B981; border-color: #10B981; color: #fff; }
+  .hero-btn.saved { background: #F59E0B; border-color: #F59E0B; color: #1F2937; }
+
+  /* Keywords */
+  .kw-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .kw-tag {
+    background: var(--primary-light); color: var(--primary-text);
+    padding: 5px 11px; border-radius: 99px; font-size: 0.86rem; font-weight: 700;
+    border: 1px solid #DDD6FE;
+  }
+  .core-zh { font-weight: 700; color: var(--primary); margin-bottom: 6px; font-size: 1rem; }
+  .core-en {
+    background: var(--bg-sub); border-left: 4px solid var(--primary-mid);
+    padding: 9px 12px; border-radius: 0 8px 8px 0; font-size: 0.92rem; color: #374151; font-style: italic;
+  }
+
+  /* Logic Chain */
+  .logic-chain {
+    background: linear-gradient(90deg, #F5F3FF, #EEF2FF);
+    border: 1px solid #DDD6FE; border-radius: 10px; padding: 14px 16px;
+    font-weight: 700; color: var(--primary); font-size: 0.96rem; line-height: 1.8;
+  }
+
+  /* Formula & Standard Answer Box (Light Green) */
+  .box-green {
+    background: var(--green-bg); border: 1px solid var(--green-border);
+    border-left: 5px solid var(--green-text); border-radius: 10px;
+    padding: 14px 16px; margin: 12px 0; color: #064E3B;
+  }
+  .box-green-title { font-weight: 800; color: var(--green-text); margin-bottom: 6px; font-size: 0.95rem; }
+
+  /* Trap / Pitfall Box (Light Orange) */
+  .box-orange {
+    background: var(--orange-bg); border: 1px solid var(--orange-border);
+    border-left: 5px solid #EA580C; border-radius: 10px;
+    padding: 14px 16px; margin: 12px 0; color: var(--orange-text);
+  }
+  .box-orange-title { font-weight: 800; color: #C2410C; margin-bottom: 6px; font-size: 0.95rem; }
+
+  /* Neutral Info Box */
+  .box-sub {
+    background: var(--bg-sub); border: 1px solid var(--border-soft);
+    border-radius: 10px; padding: 14px 16px; margin: 10px 0;
+  }
+
+  /* Offline Math Formatting */
+  .math {
+    font-family: "Times New Roman", Georgia, Cambria, serif;
+    font-size: 1.06em; font-weight: 600; color: #111827;
+  }
+  .frac {
+    display: inline-flex; flex-direction: column; vertical-align: middle;
+    text-align: center; margin: 0 3px; font-size: 0.92em; line-height: 1.15;
+  }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 4px 2px 4px; }
+  .frac .den { padding: 2px 4px 0 4px; }
+  .overline { text-decoration: overline; }
+  .formula-block {
+    background: #fff; border: 1px dashed var(--green-text); border-radius: 8px;
+    padding: 10px 14px; margin: 8px 0; font-size: 1.05rem; overflow-x: auto;
+  }
+
+  /* Tables */
+  .tbl-wrap { width: 100%; overflow-x: auto; margin: 12px 0; border-radius: 8px; border: 1px solid var(--border-soft); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: #fff; }
+  th { background: var(--primary); color: #fff; text-align: left; padding: 9px 12px; font-weight: 700; }
+  td { padding: 9px 12px; border-top: 1px solid var(--border-soft); vertical-align: top; }
+  tr:nth-child(even) td { background: #FAFAFC; }
+
+  /* Lists */
+  ul.clean-list, ol.clean-list { padding-left: 20px; margin: 8px 0; }
+  ul.clean-list li, ol.clean-list li { margin-bottom: 6px; }
+
+  /* Collapsible Question Cards */
+  .q-card {
+    border: 1px solid var(--border-soft); border-radius: 10px; background: #fff;
+    margin-bottom: 12px; overflow: hidden; transition: border-color 0.2s;
+  }
+  .q-card.mastered { border-color: #10B981; background: #F0FDF4; }
+  .q-head {
+    padding: 13px 16px; cursor: pointer; display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 12px; background: #FAFAFC; user-select: none;
+  }
+  .q-head:hover { background: var(--primary-light); }
+  .q-num {
+    display: inline-block; background: var(--primary); color: #fff;
+    font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-right: 6px;
+  }
+  .q-tag {
+    display: inline-block; background: #E0E7FF; color: #3730A3;
+    font-size: 0.75rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-right: 6px;
+  }
+  .q-body { display: none; padding: 14px 16px; border-top: 1px solid var(--border-soft); background: #fff; }
+  .q-card.open .q-body { display: block; }
+  .q-chevron { font-weight: 800; color: var(--primary-mid); transition: transform 0.2s; flex-shrink: 0; }
+  .q-card.open .q-chevron { transform: rotate(180deg); }
+  .q-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+  /* User Annotation Highlight */
+  .user-anno {
+    border-bottom: 2px solid #8B5CF6;
+    background: rgba(139, 92, 246, 0.14);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .user-anno:hover { background: rgba(139, 92, 246, 0.28); }
+  .user-anno.flash { animation: annoFlash 1.6s ease; }
+  @keyframes annoFlash {
+    0%, 100% { background: rgba(139, 92, 246, 0.14); }
+    40% { background: rgba(245, 158, 11, 0.55); }
+  }
+
+  /* Floating Selection Button & Context Menu & Tooltip */
+  #sel-float-btn {
+    position: fixed; z-index: 1200; display: none;
+    background: var(--primary); color: #fff; border: none;
+    padding: 6px 12px; border-radius: 99px; font-size: 0.84rem; font-weight: 700;
+    box-shadow: var(--shadow-md); cursor: pointer;
+  }
+  #sel-float-btn:hover { background: var(--purple-anno); }
+  #custom-ctx-menu {
+    position: fixed; z-index: 1250; display: none;
+    background: #fff; border: 1px solid var(--border-soft); border-radius: 8px;
+    box-shadow: var(--shadow-md); min-width: 150px; overflow: hidden;
+  }
+  .ctx-item {
+    padding: 9px 14px; font-size: 0.88rem; cursor: pointer; color: var(--text-main); font-weight: 600;
+  }
+  .ctx-item:hover { background: var(--primary-light); color: var(--primary); }
+  #anno-tooltip {
+    position: fixed; z-index: 1150; display: none; max-width: 300px;
+    background: #1F2937; color: #fff; padding: 9px 12px; border-radius: 8px;
+    font-size: 0.84rem; line-height: 1.5; box-shadow: var(--shadow-md); pointer-events: none;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border-soft); padding: 10px 16px;
+  }
+  .bottom-inner {
+    max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .nav-btn {
+    background: var(--primary); color: #fff; border: none; padding: 9px 18px;
+    border-radius: 9px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.18s;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--primary-mid); }
+  .nav-btn:disabled { background: #D1D5DB; color: #6B7280; cursor: not-allowed; }
+  .page-indicator { font-weight: 800; color: var(--primary); font-size: 0.94rem; text-align: center; }
+
+  /* Drawers & Modals */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(17, 24, 39, 0.45); z-index: 1300;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .overlay.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 14px; width: 100%; max-width: 560px; max-height: 86vh;
+    display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-md);
+  }
+  .modal-head {
+    padding: 14px 18px; background: var(--primary); color: #fff;
+    display: flex; justify-content: space-between; align-items: center; font-weight: 800;
+  }
+  .modal-close { background: none; border: none; color: #fff; font-size: 1.3rem; cursor: pointer; }
+  .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+  .modal-foot { padding: 12px 18px; border-top: 1px solid var(--border-soft); display: flex; justify-content: flex-end; gap: 8px; }
+
+  .drawer-overlay {
+    position: fixed; inset: 0; background: rgba(17, 24, 39, 0.4); z-index: 1300; display: none;
+  }
+  .drawer-overlay.open { display: block; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 390px; max-width: 92vw;
+    background: #fff; z-index: 1310; display: flex; flex-direction: column;
+    box-shadow: -6px 0 24px rgba(0,0,0,0.15);
+  }
+  .drawer-left { left: 0; right: auto; box-shadow: 6px 0 24px rgba(0,0,0,0.15); }
+
+  /* Inputs & Buttons inside Modals */
+  textarea.anno-input, input.search-input {
+    width: 100%; border: 1.5px solid var(--border-soft); border-radius: 8px;
+    padding: 10px 12px; font-family: inherit; font-size: 0.94rem; outline: none;
+  }
+  textarea.anno-input:focus, input.search-input:focus { border-color: var(--purple-anno); }
+  .btn-primary { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  .btn-purple { background: var(--purple-anno); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  .btn-danger { background: #EF4444; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  .btn-ghost { background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-soft); padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+  /* TOC List */
+  .toc-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-soft);
+    margin-bottom: 8px; cursor: pointer; background: #fff; transition: all 0.15s;
+  }
+  .toc-item:hover { border-color: var(--primary-mid); background: var(--primary-light); }
+  .toc-item.current { border-color: var(--primary); background: #EEF2FF; font-weight: 700; }
+
+  /* Toast */
+  #toast {
+    position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+    background: #1F2937; color: #fff; padding: 9px 18px; border-radius: 99px;
+    font-size: 0.88rem; font-weight: 600; z-index: 1500; display: none; box-shadow: var(--shadow-md);
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Fixed Header -->
+<header class="top-header">
+  <div id="storage-warning">⚠️ 偵測到瀏覽器未啟用 localStorage，您的複習進度與批註僅保存在本次開啟中，請善用「我的批註 → 匯出獨立 HTML」備份。</div>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  <div class="header-inner">
+    <div class="brand" onclick="goToPage(1)">
+      <span class="brand-badge">Ch 27–29</span>
+      <span>遺傳學 2 小時考前衝刺</span>
+    </div>
+    <div class="toolbar">
+      <button class="tool-btn" onclick="openTocDrawer()">📑 目錄</button>
+      <button class="tool-btn" onclick="goToPage(18)">🧪 綜合自測</button>
+      <button class="tool-btn" onclick="goToPage(22)">⚡ 考前速記</button>
+      <button class="tool-btn" onclick="openSearchModal()">🔍 搜尋</button>
+      <button class="tool-btn" id="btn-toggle-all" onclick="toggleAllAnswers()">👁 展開/收起答案</button>
+      <button class="tool-btn" onclick="openAnnoDrawer()">📝 我的批註 <span class="badge-count" id="anno-count">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Single-Page E-Book Viewport -->
+<main class="main-wrap" id="app-content"></main>
+
+<!-- Bottom Fixed Navigation -->
+<footer class="bottom-nav">
+  <div class="bottom-inner">
+    <button class="nav-btn" id="btn-prev" onclick="prevPage()">← 上一頁</button>
+    <div class="page-indicator" id="page-indicator">第 1 / 22 頁</div>
+    <button class="nav-btn" id="btn-next" onclick="nextPage()">下一頁 →</button>
+  </div>
+</footer>
+
+<!-- Floating Annotation Trigger & Context Menu & Tooltip -->
+<button id="sel-float-btn">✎ 寫批註</button>
+<div id="custom-ctx-menu">
+  <div class="ctx-item" id="ctx-add-anno">✎ 新增批註</div>
+  <div class="ctx-item" id="ctx-edit-anno" style="display:none;">✏️ 編輯此批註</div>
+  <div class="ctx-item" id="ctx-del-anno" style="display:none;color:#DC2626;">🗑️ 刪除此批註</div>
+</div>
+<div id="anno-tooltip"></div>
+<div id="toast"></div>
+
+<!-- TOC Drawer -->
+<div class="drawer-overlay" id="toc-drawer-overlay" onclick="closeTocDrawer()">
+  <div class="drawer drawer-left" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <span>📑 22 頁完整複習目錄</span>
+      <button class="modal-close" onclick="closeTocDrawer()">✕</button>
+    </div>
+    <div class="modal-body" id="toc-drawer-body"></div>
+  </div>
+</div>
+
+<!-- Annotations Drawer -->
+<div class="drawer-overlay" id="anno-drawer-overlay" onclick="closeAnnoDrawer()">
+  <div class="drawer" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <span>📝 我的批註管理</span>
+      <button class="modal-close" onclick="closeAnnoDrawer()">✕</button>
+    </div>
+    <div class="modal-body" id="anno-drawer-body"></div>
+    <div class="modal-foot" style="flex-direction:column;align-items:stretch;">
+      <button class="btn-purple" onclick="exportStandaloneHtml()">⬇ 匯出含全部批註的獨立 HTML 檔案</button>
+    </div>
+  </div>
+</div>
+
+<!-- Annotation Editor Modal -->
+<div class="overlay" id="anno-modal-overlay">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span id="anno-modal-title">✎ 新增文字批註</span>
+      <button class="modal-close" onclick="closeAnnoModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:6px;">選取原文：</div>
+      <div id="anno-quote-preview" class="box-sub" style="font-size:0.88rem;max-height:90px;overflow-y:auto;margin-top:0;"></div>
+      <div style="font-size:0.84rem;color:var(--text-muted);margin:10px 0 6px 0;">批註內容（支援中英文）：</div>
+      <textarea id="anno-textarea" class="anno-input" rows="4" placeholder="輸入你的重點記憶、公式提醒或考前備註..."></textarea>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-danger" id="btn-anno-delete" style="display:none;margin-right:auto;" onclick="deleteEditingAnno()">刪除</button>
+      <button class="btn-ghost" onclick="closeAnnoModal()">取消</button>
+      <button class="btn-primary" onclick="saveAnnoModal()">儲存批註</button>
+    </div>
+  </div>
+</div>
+
+<!-- Search Modal -->
+<div class="overlay" id="search-modal-overlay" onclick="closeSearchModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <span>🔍 全文關鍵字即時搜尋</span>
+      <button class="modal-close" onclick="closeSearchModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="text" id="search-input" class="search-input" placeholder="輸入中英文關鍵字（如：哈溫、w̄、QTL、Kimura、恐鳥、h²_N）..." oninput="runSearch()">
+      <div id="search-results" style="margin-top:12px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   EMBEDDED ANNOTATIONS (Updated automatically when exporting standalone HTML)
+   ========================================================================= */
+/* __EMBEDDED_ANNOTATIONS_START__ */
+const EMBEDDED_ANNOTATIONS = [];
+/* __EMBEDDED_ANNOTATIONS_END__ */
+
+/* =========================================================================
+   HELPER: HTML MATH FRACTION
+   ========================================================================= */
+const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+
+/* =========================================================================
+   DATA: 16 CHAPTER SECTIONS (PAGES 2–17)
+   ========================================================================= */
+const SECTIONS_DATA = [
+  // PAGE 2: 27.1
+  {
+    page: 2, code: "27.1", chapter: "Ch 27 族群遺傳學",
+    titleZh: "族群中的基因與哈溫方程式",
+    titleEn: "Genes in Populations and the Hardy-Weinberg Equation",
+    type: "公式計算 ＋ 核心定義",
+    ref: "pp. 675–680｜Fig 27.1–27.5",
+    priority: 3, time: "10 分鐘",
+    keywords: ["基因池 Gene pool", "多態性 Polymorphism", "SNP 單核苷酸多態性", "哈溫平衡 HWE", "卡方檢定 χ² test", "帶因者頻率 2pq"],
+    coreZh: "哈溫平衡是族群遺傳學的「零演化基準線」：在五大嚴格條件下，等位基因與基因型頻率世代恆定不變，可用來反推隱性帶因者與檢驗演化是否發生。",
+    coreEn: "The Hardy-Weinberg equilibrium states that in a large, randomly mating population free from mutation, migration, genetic drift, and natural selection, allele and genotype frequencies remain constant across generations (p + q = 1; p² + 2pq + q² = 1).",
+    logicChain: "地方族群基因池 → 多態性(SNP 佔人類 90%) → 計算等位/基因型頻率 → 套用 HWE 五大前提 → p²+2pq+q²=1 預測平衡基因型 → 卡方檢定(df=1)驗證是否偏離 → 臨床估算帶因者(2pq)",
+    detailHtml: `
+      <div class="box-green">
+        <div class="box-green-title">📐 核心公式與計算 SOP</div>
+        <div class="formula-block math">
+          雙等位基因：p + q = 1 ； p² + 2pq + q² = 1<br>
+          三等位基因 (ABO)：(p + q + r)² = p² + 2pq + q² + 2pr + 2qr + r² = 1<br>
+          卡方檢定：χ² = Σ ${frac('(O − E)²', 'E')} （雙等位基因 HWE 檢定之自由度 <strong>df = 1</strong>）
+        </div>
+        <ol class="clean-list">
+          <li><strong>Step 1 算等位基因頻率</strong>：直接由基因型計數計算 <span class="math">p = ${frac('2N_AA + N_Aa', '2N')}</span>，不需假設 HWE。</li>
+          <li><strong>Step 2 算期望值 E</strong>：代入 <span class="math">E_AA = Np²</span>、<span class="math">E_Aa = 2Npq</span>、<span class="math">E_aa = Nq²</span>。</li>
+          <li><strong>Step 3 算 χ² 並判讀</strong>：查 df = 1 臨界值（α=0.05 時為 3.841）。若 χ² &lt; 3.841，未拒絕虛無假設（符合 HWE）。</li>
+        </ol>
+      </div>
+      <div class="grid-2">
+        <div class="box-sub">
+          <strong>🐸 課本例題 1：青蛙基因型與等位基因頻率</strong><br>
+          100 隻青蛙：64 GG、32 Gg、4 gg（總等位基因數 = 200）。<br>
+          • 基因型頻率：GG = 0.64, Gg = 0.32, gg = 0.04<br>
+          • 等位基因頻率：<span class="math">g = (32 + 2×4)/200 = 40/200 = 0.2</span>；<span class="math">G = 0.8</span>。<br>
+          <strong>🩸 課本例題 2：日本 ABO 血型三等位基因</strong><br>
+          <span class="math">I^A (p)=0.28, I^B (q)=0.17, i (r)=0.55</span> → O 型 (ii) = 0.55² = 0.3025；AB 型 (2pq) = 2(0.28)(0.17) = 0.0952。
+        </div>
+        <div class="box-sub">
+          <strong>❄️ 課本例題 3：東格陵蘭因紐特人 MN 血型 χ² 檢定</strong><br>
+          N = 200：觀察值 168 MM、30 MN、2 NN。<br>
+          代入 HWE 期望值計算得 <strong>χ² = 1.04，df = 1，0.2 &lt; P &lt; 0.5</strong> → 未拒絕虛無假設，族群處於哈溫平衡。<br>
+          <strong>🧬 課本例題 4：囊腫性纖維化 (CF) 帶因者</strong><br>
+          發病率 <span class="math">q² = 1/2500 = 0.0004</span> → <span class="math">q = 0.02</span>，<span class="math">p = 0.98</span> → 帶因者 <span class="math">2pq = 2(0.98)(0.02) = 0.0392</span>（約 1/25）。
+        </div>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 易錯陷阱與五大前提</div>
+        <ul class="clean-list">
+          <li><strong>五大前提缺一不可</strong>：①無新突變、②無限大族群（無遺傳漂變）、③無遷徙（無基因流）、④無天擇、⑤隨機交配。</li>
+          <li><strong>自由度陷阱</strong>：3 種基因型 (MM, MN, NN) 的 HWE 卡方檢定，df 不是 3−1=2，而是 <strong>df = 3 − 1 − 1(估計參數 p) = 1</strong>！</li>
+          <li><strong>多態性 vs 單態性</strong>：單一等位基因頻率 ≥ 99%（最常見者）即稱為單態性 (monomorphic)；夏威夷笑臉蜘蛛 (<em>Theridion grallator</em>) 為經典多態性案例；人類 DNA 變異中 <strong>SNP 佔 90%</strong>（如鐮刀型 Hb<sup>A</sup> vs Hb<sup>S</sup> 僅差單一鹼基，另有 5-bp 缺失導致失功能）。</li>
+        </ul>
+      </div>
+    `,
+    textbookCore: "Brooker 強調：地方族群 (local population，如 Daphne Major 島上的大地雀 <em>Geospiza magnirostris</em>) 是演化的基本單位；只要世代間等位基因頻率改變，即代表微演化發生。",
+    extendedNote: "當題目給出「顯性表型頻率」與「隱性表型頻率」時，<strong>永遠先從隱性同型合子 (q²) 開根號求 q</strong>，絕不可把顯性表型當作 p²（因為顯性包含 p² + 2pq）。",
+    deepAnalysis: "<strong>為什麼必考？</strong> 因為 HWE 是整章所有演化機制的「對照組」。考題常透過給定觀察基因型數目，要求你先算 p, q 與期望值，再問「若實際異型合子顯著少於 2Npq，可能是哪種機制破壞平衡？」（答案：近親繁殖、分裂選汰或華倫效應）。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案 (Exam-Ready)</div>
+        <p><strong>1. 名詞解釋｜Polymorphism (多態性)：</strong>A gene is polymorphic when two or more alleles exist in a population and the most common allele has a frequency of less than 99% (conversely, monomorphic if ≥ 99%).</p>
+        <p><strong>2. 問答題｜為何 HWE 檢定 MN 血型時 df = 1？</strong><br>Because there are 3 genotype classes (MM, MN, NN), we lose 1 degree of freedom for the fixed total sample size N, and 1 additional degree of freedom because the allele frequency p is estimated from the observed data (df = 3 − 1 − 1 = 1).</p>
+      </div>
+    `,
+    questions: [
+      {
+        q: "某孤立族群 500 人中，隱性遺傳病患者 (aa) 有 5 人。假設處於 HWE，求攜帶者 (Aa) 的預期人數？若該族群其實存在嚴重近親繁殖，實際患者數會高於或低於 5 人？",
+        ans: "<strong>預期攜帶者 = 90 人</strong>；若存在近親繁殖，實際患者數會<strong>高於 5 人</strong>。<br><strong>計算：</strong>q² = 5/500 = 0.01 → q = 0.1, p = 0.9 → 2pq = 0.18 → 500 × 0.18 = 90 人。<br><strong>觀念：</strong>近親繁殖增加同型合子 (aa) 比例、減少異型合子 (Aa)。",
+        trap: "切勿用 q = 0.01 直接代 2pq，忘記開根號是最高頻失分點！"
+      },
+      {
+        q: "某植物花色由單基因控制（R 紅對 r 白為不完全顯性，Rr 粉紅）。調查 100 株得 49 RR、2 Rr、49 rr。請問 R 與 r 的等位基因頻率各為何？該族群是否處於 HWE？",
+        ans: "<strong>p(R) = 0.5，q(r) = 0.5；顯著偏離 HWE</strong>。<br><strong>計算：</strong>p = (2×49 + 2)/200 = 0.5。若處於 HWE，期望值應為 25 RR、50 Rr、25 rr。觀察值異型合子極度缺乏 (2 vs 50)，χ² = 23.04 + 46.08 + 23.04 = 92.16 (df=1, P &lt; 0.001)，強烈拒絕 HWE。",
+        trap: "不要看到 49 與 49 對稱就誤以為平衡；HWE 要求異型合子為 2pq = 0.50！"
+      },
+      {
+        q: "若一族群原本不在 HWE（例如 100% Aa），但在下一代開始完全滿足 HWE 五大條件，需要幾個世代才能達到哈溫平衡？",
+        ans: "<strong>只需 1 個世代的隨機交配 (One generation)</strong>。<br><strong>推導：</strong>100% Aa 族群中 p = 0.5, q = 0.5。經一代隨機交配後，子代基因型頻率立即變為 0.25 AA : 0.50 Aa : 0.25 aa，此後世代恆定。",
+        trap: "此結論適用於常染色體單基因座；若是性聯遺傳且男女初始頻率不同，則需數代震盪趨近平衡。"
+      },
+      {
+        q: "在日本族群 ABO 血型中，已知 I^A = 0.28, I^B = 0.17, i = 0.55。請問表現為 A 型血的個體比例為何？",
+        ans: "<strong>A 型血比例 = 0.3864 (38.64%)</strong>。<br><strong>計算：</strong>A 型包含 I^A I^A (p²) 與 I^A i (2pr) = (0.28)² + 2(0.28)(0.55) = 0.0784 + 0.3080 = 0.3864。",
+        trap: "千萬別漏掉異型合子 I^A i (2pr)！"
+      },
+      {
+        q: "某基因座有 3 個等位基因，頻率分別為 0.992、0.005、0.003。依 Brooker 教材定義，此基因屬於多態性還是單態性？為什麼？",
+        ans: "<strong>單態性 (Monomorphic)</strong>。<br><strong>理由：</strong>教材定義單一最常見等位基因頻率 ≥ 99% 即視為 monomorphic，即使存在極罕見的其他等位基因。",
+        trap: "不要誤以為只要有超過 1 個等位基因就叫 polymorphic。"
+      }
+    ]
+  },
+
+  // PAGE 3: 27.2
+  {
+    page: 3, code: "27.2", chapter: "Ch 27 族群遺傳學",
+    titleZh: "微演化總覽",
+    titleEn: "Overview of Microevolution",
+    type: "觀念架構",
+    ref: "pp. 680–681｜Table 27.1",
+    priority: 2, time: "4 分鐘",
+    keywords: ["微演化 Microevolution", "突變 Mutation", "四大演化機制", "基因型頻率 vs 等位基因頻率"],
+    coreZh: "微演化是世代間族群基因池的變化：突變是「新等位基因」的終極來源但速率極慢，真正大幅改寫等位基因頻率的是天擇、遺傳漂變與遷徙。",
+    coreEn: "Microevolution refers to changes in a population's gene pool from generation to generation. While mutation introduces new genetic variation at very low rates (~10⁻⁶), natural selection, genetic drift, and migration drive substantial changes in allele frequencies.",
+    logicChain: "新變異產生(突變 μ≈10⁻⁶, 極慢) → 現有變異重分配 → 改變等位基因頻率(天擇/漂變/遷徙) vs 僅改變基因型頻率(非隨機交配)",
+    detailHtml: `
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>機制 Mechanism</th><th>是否改變等位基因頻率？</th><th>是否改變基因型頻率？</th><th>是否具適應性 (Adaptive)？</th><th>核心特徵</th></tr></thead>
+          <tbody>
+            <tr><td><strong>突變 Mutation</strong></td><td>是（極微弱，約 10⁻⁶/代）</td><td>是（極微弱）</td><td>否（隨機）</td><td>唯一創造全新等位基因的來源</td></tr>
+            <tr><td><strong>天擇 Natural Selection</strong></td><td><strong>是</strong></td><td><strong>是</strong></td><td><strong>是（唯一適應性機制）</strong></td><td>依適應度差異保留有利表型</td></tr>
+            <tr><td><strong>遺傳漂變 Genetic Drift</strong></td><td><strong>是</strong>（小族群劇烈）</td><td><strong>是</strong></td><td>否（隨機）</td><td>隨機取樣誤差，導致固定或丟失</td></tr>
+            <tr><td><strong>遷徙 Migration / Gene flow</strong></td><td><strong>是</strong></td><td><strong>是</strong></td><td>否（視環境而定）</td><td>使相鄰族群趨同、增加族群內變異</td></tr>
+            <tr><td><strong>非隨機交配 Nonrandom mating</strong></td><td><strong>否（獨立作用時不改！）</strong></td><td><strong>是</strong></td><td>否</td><td>近交增同型合子、減異型合子</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 是非題必殺陷阱</div>
+        <p><strong>「非隨機交配（如近親繁殖）本身會直接改變等位基因頻率」→ 錯 (False)！</strong> 單純的近親繁殖只會把異型合子轉為同型合子，p 與 q 維持不變；但當隱性有害同型合子暴露出來受到天擇淘汰時，才會間接降低 q。</p>
+      </div>
+    `,
+    textbookCore: "Table 27.1 是本章總地圖。請牢記：在所有微演化力量中，<strong>只有天擇 (Natural selection) 能持續產生適應性演化</strong>。",
+    extendedNote: "微演化 (Microevolution，種內族群基因頻率變化) 長期累積並配合生殖隔離，即導致第 29 章的巨演化 (Macroevolution，物種形成與高級分類群演化)。",
+    deepAnalysis: "<strong>為什麼考這個？</strong> 選擇題極愛把「突變率高」、「非隨機交配改變 p/q」、「遺傳漂變提高適應度」混在一起考觀念辨析。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>問：為何單靠突變無法在短時間內大幅改變族群的等位基因頻率？</strong><br>Because spontaneous mutation rates are extremely low (typically ~10⁻⁵ to 10⁻⁶ per gene per generation). Therefore, mutation is essential as the ultimate source of new alleles, but natural selection, genetic drift, or migration are required to substantially change allele frequencies.</p>
+      </div>
+    `,
+    questions: [
+      {
+        q: "下列哪一項微演化機制「單獨作用時」只改變基因型頻率而不改變等位基因頻率？(A) 天擇 (B) 遺傳漂變 (C) 非隨機交配 (D) 基因流",
+        ans: "<strong>(C) 非隨機交配 (Nonrandom mating)</strong>。近親繁殖或選型交配僅重新組合現有等位基因，不改變 p 與 q。",
+        trap: "若題目加上「且隱性同型合子致死」，則天擇已介入，此時 q 會下降。"
+      },
+      {
+        q: "哪一種微演化機制是唯一能穩定增加族群對環境「適應度」的力量？請簡述原因。",
+        ans: "<strong>天擇 (Natural selection)</strong>。突變與遺傳漂變皆具隨機性，遷徙可能帶入不適應當地環境的基因，唯有天擇依據生殖成功度 (fitness) 定向保留有利表型。",
+        trap: "不要誤選突變；突變是隨機的，多數為中性或有害。"
+      },
+      {
+        q: "試比較「新遺傳變異的來源」與「改變現有變異頻率的機制」在微演化中的分工。",
+        ans: "突變（及基因複製、重組等）負責提供演化的「原材料（新等位基因）」；天擇、遺傳漂變與遷徙則負責改變這些等位基因在族群中的頻率分布。",
+        trap: "注意重組/獨立分配不創造新等位基因，只創造新基因型組合。"
+      },
+      {
+        q: "若一大型族群處於 HWE，但突然發生嚴重近親繁殖，請問下列何者敘述正確？(A) p 增加 (B) Aa 頻率下降 (C) 平均適應度必上升 (D) 發生顯著遺傳漂變",
+        ans: "<strong>(B) Aa 頻率下降</strong>。近親繁殖使異型合子減少、同型合子增加，但不改變 p 與 q。",
+        trap: "近親繁殖通常導致近交衰退，平均適應度下降而非上升。"
+      },
+      {
+        q: "為什麼說「沒有突變，長期演化終將停滯」？",
+        ans: "因為天擇與遺傳漂變會不斷消耗族群中現有的遺傳變異（使等位基因固定或丟失）；若無突變持續補充新等位基因，族群將趨於單態性而失去演化潛力。",
+        trap: "短期內天擇可作用於既有變異，但長期必須依賴突變。"
+      }
+    ]
+  },
+
+  // PAGE 4: 27.3
+  {
+    page: 4, code: "27.3", chapter: "Ch 27 族群遺傳學",
+    titleZh: "天擇",
+    titleEn: "Natural Selection",
+    type: "公式計算 ＋ 四大模式對比",
+    ref: "pp. 681–689｜Fig 27.6–27.15, Exp 27A",
+    priority: 3, time: "12 分鐘",
+    keywords: ["達爾文適應度 w", "平均適應度 w̄", "定向選汰 Directional", "平衡選汰 Balancing", "分裂選汰 Disruptive", "穩定選汰 Stabilizing"],
+    coreZh: "天擇依據達爾文適應度（生殖成功度）改變族群基因頻率，並依環境壓力呈現定向、平衡、分裂、穩定四大模式。",
+    coreEn: "Natural selection acts on differences in Darwinian fitness (relative reproductive success), shifting allele frequencies toward higher mean fitness (w̄) through directional, balancing, disruptive, or stabilizing modes.",
+    logicChain: "相對生殖成功度(w, 最高=1.0) → 計算平均適應度 w̄ → 求次代基因型與等位基因頻率 p_A → 依選汰方向分四大模式 → 異型合子優勢達平衡 p = s_aa/(s_AA+s_aa)",
+    detailHtml: `
+      <div class="box-green">
+        <div class="box-green-title">📐 天擇核心公式與課本例題驗算</div>
+        <div class="formula-block math">
+          平均適應度：<span class="overline">w</span> = p²w<sub>AA</sub> + 2pqw<sub>Aa</sub> + q²w<sub>aa</sub><br>
+          單代選汰後等位基因頻率：p<sub>A</sub> = ${frac('p²w<sub>AA</sub> + pqw<sub>Aa</sub>', '<span class="overline">w</span>')}<br>
+          異型合子優勢平衡點（s = 1 − w）：s<sub>AA</sub>·p = s<sub>aa</sub>·q ⇒ p = ${frac('s<sub>aa</sub>', 's<sub>AA</sub> + s<sub>aa</sub>')}
+        </div>
+        <p><strong>📘 課本例題 1（單代選汰）：</strong>初始 p = q = 0.5，w<sub>AA</sub>=1.0, w<sub>Aa</sub>=0.8, w<sub>aa</sub>=0.2。<br>
+        • <span class="math"><span class="overline">w</span> = (0.25)(1.0) + (0.5)(0.8) + (0.25)(0.2) = 0.25 + 0.40 + 0.05 = <strong>0.70</strong></span><br>
+        • 選汰後：<span class="math">AA = 0.25/0.70 = 0.36</span>；<span class="math">Aa = 0.40/0.70 = 0.57</span>；<span class="math">aa = 0.05/0.70 = 0.07</span><br>
+        • 次代等位基因：<span class="math">p<sub>A</sub> = 0.36 + 0.57/2 = <strong>0.64</strong></span>（精確 0.45/0.70=0.643），<span class="math">q<sub>a</sub> = <strong>0.36</strong></span>，且次代 <span class="math"><span class="overline">w</span></span> 上升至 <strong>0.80</strong>！</p>
+        <p style="margin-top:8px;"><strong>📘 課本例題 2（異型合子優勢平衡）：</strong>w<sub>AA</sub>=0.7 (s<sub>AA</sub>=0.3), w<sub>Aa</sub>=1.0, w<sub>aa</sub>=0.4 (s<sub>aa</sub>=0.6)。<br>
+        • <span class="math">p = 0.6 / (0.3 + 0.6) = <strong>0.67</strong></span>；<span class="math">q = <strong>0.33</strong></span>。</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>天擇模式</th><th>選汰機制與效果</th><th>課本經典物種與實驗案例</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 定向選汰<br>Directional</strong></td>
+              <td>有利單一極端表型，使平均表型往一側移動，最終可能固定該等位基因。</td>
+              <td>① 埃及斑蚊 (<em>Aedes aegypti</em>) 穀胱甘肽-S-轉移酶基因突變，DDT 抗藥性 <strong>7 代達近 100%</strong>。<br>② <strong>Exp 27A</strong> 葛蘭特夫婦 (Grants) Daphne Major 中地雀 (<em>Geospiza fortis</em>)：1977 乾旱僅剩大硬種子 → 1978 子代平均喙深增至 <strong>9.8 mm</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 平衡選汰<br>Balancing</strong></td>
+              <td>維持族群多態性，包含：(a) 異型合子優勢 (Overdominance)；(b) 負頻率依賴選汰。</td>
+              <td>① 鐮刀型紅血球 (Hb<sup>A</sup>Hb<sup>S</sup>) 在惡性瘧原蟲 (<em>Plasmodium falciparum</em>) 流行區存活率高 <strong>10–15%</strong>。<br>② 接骨木花蘭花 (<em>Dactylorhiza sambucina</em>) 無花蜜，熊蜂學習避開常見花色而偏好<strong>罕見花色</strong>（負頻率依賴）。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 分裂/多樣化<br>Disruptive</strong></td>
+              <td>異質環境下同時有利多個極端表型、淘汰中間型，維持甚至促進多態性與種化。</td>
+              <td>陸地蝸牛 (<em>Cepaea nemoralis</em>) 受鶇鳥捕食：櫸木林深土<strong>褐殼</strong>多、落葉層<strong>粉紅殼</strong>多、陽光草叢<strong>黃殼</strong>多。</td>
+            </tr>
+            <tr>
+              <td><strong>4. 穩定選汰<br>Stabilizing</strong></td>
+              <td>有利中間表型、淘汰兩側極端，<strong>減少遺傳與表型多樣性</strong>。</td>
+              <td>David Lack 與 Gustafsson 哥得蘭島白領姬鶲 (<em>Ficedula albicollis</em>) <strong>窩卵數</strong>：太少後代少、太多親鳥養不活。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 考場易錯陷阱</div>
+        <ul class="clean-list">
+          <li><strong>適應度 (w) ≠ 體能強壯</strong>：指相對生殖成功度，族群中最高者永遠定義為 <strong>1.0</strong>。</li>
+          <li><strong>平衡公式分子別寫反</strong>：<span class="math">p = s<sub>aa</sub> / (s<sub>AA</sub> + s<sub>aa</sub>)</span>，分子是<strong>對方 (aa)</strong> 的選汰係數！若 aa 選汰壓力越大，p 就會越高。</li>
+        </ul>
+      </div>
+    `,
+    textbookCore: "Exp 27A（葛蘭特夫婦地雀實驗）證明了微演化可以在短短 1–2 年內被直接觀察到，且前提是喙深具有高度遺傳性。",
+    extendedNote: "當有害等位基因是「完全隱性」時，定向選汰在後期消除該基因的速度會變極慢，因為罕見的 a 大多藏在異型合子 Aa 中避開天擇。",
+    deepAnalysis: "<strong>為什麼考這個？</strong> 天擇計算題（w̄ 與 p_A）與異型合子優勢平衡點（p = s_aa/(s_AA+s_aa)）是 Ch 27 計算題雙核心；四大模式則常以「給一個新物種情境，判斷屬於哪種選汰」出題。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>1. Darwinian fitness (w)：</strong>The relative likelihood that a genotype will contribute to the gene pool of the next generation, normalized so that the most successful genotype has a fitness of 1.0.</p>
+        <p><strong>2. 負頻率依賴選汰 (Negative frequency-dependent selection)：</strong>A form of balancing selection in which the fitness of a phenotype decreases as it becomes more common, thereby favoring rare phenotypes and maintaining polymorphism (e.g., bumblebees preferring rarer flower colors of <em>Dactylorhiza sambucina</em>).</p>
+      </div>
+    `,
+    questions: [
+      {
+        q: "某基因座有異型合子優勢，三基因型平均後代數為 AA = 16、Aa = 20、aa = 12。請計算各基因型的達爾文適應度 w、選汰係數 s，以及平衡時的等位基因頻率 p 與 q。",
+        ans: "<strong>w<sub>AA</sub>=0.8, w<sub>Aa</sub>=1.0, w<sub>aa</sub>=0.6；s<sub>AA</sub>=0.2, s<sub>aa</sub>=0.4；平衡時 p = 0.67, q = 0.33</strong>。<br><strong>計算：</strong>以最高者 20 為基準除之得 w。p = s<sub>aa</sub>/(s<sub>AA</sub>+s<sub>aa</sub>) = 0.4/(0.2+0.4) = 2/3 ≈ 0.67。",
+        trap: "務必先將後代數除以最大值 (20) 轉換成相對適應度 w，再求 s = 1 − w。"
+      },
+      {
+        q: "某族群初始 p = 0.4, q = 0.6，適應度 w<sub>AA</sub>=1.0, w<sub>Aa</sub>=1.0, w<sub>aa</sub>=0.5。求平均適應度 w̄ 與經過一代天擇後的 p<sub>A</sub>。",
+        ans: "<strong>w̄ = 0.82；次代 p<sub>A</sub> = 0.488</strong>。<br><strong>計算：</strong>p²=0.16, 2pq=0.48, q²=0.36。w̄ = 0.16(1)+0.48(1)+0.36(0.5) = 0.82。p<sub>A</sub> = (0.16×1 + 0.24×1)/0.82 = 0.40/0.82 = 0.488。",
+        trap: "公式分子中異型合子項是 <strong>pq·w<sub>Aa</sub></strong>（不是 2pq·w<sub>Aa</sub>），因為 Aa 只有一半是 A！"
+      },
+      {
+        q: "若非洲某地區徹底根除惡性瘧疾 (<em>Plasmodium falciparum</em>)，請問鐮刀型紅血球等位基因 Hb<sup>S</sup> 的頻率將如何變化？屬於哪種選汰模式？",
+        ans: "<strong>Hb<sup>S</sup> 頻率將持續下降（趨近於 0），由平衡選汰轉變為定向選汰</strong>。因為異型合子優勢消失，Hb<sup>A</sup>Hb<sup>A</sup> 成為適應度最高者。",
+        trap: "環境改變會改變選汰模式，異型合子優勢並非永恆不變。"
+      },
+      {
+        q: "為什麼在 Exp 27A 中，1977 年乾旱後 1978 年孵化出的中地雀子代喙深也變大？這排除了哪種非遺傳解釋？",
+        ans: "這證明了喙深具有<strong>遺傳基礎 (heritable)</strong>，而非單純因乾旱時期營養或咬硬種子造成的後天發育可塑性（環境效應）。",
+        trap: "演化發生必須滿足「表型變異具遺傳性」且「影響生殖成功度」。"
+      },
+      {
+        q: "比較「平衡選汰」與「穩定選汰」對族群遺傳多樣性的影響有何根本不同？",
+        ans: "<strong>平衡選汰維持甚至增加遺傳多樣性</strong>（保留多個等位基因）；<strong>穩定選汰則減少遺傳多樣性</strong>（淘汰兩端極端表型，使族群趨於單一中間值）。",
+        trap: "中文「平衡」與「穩定」聽起來很像，考場務必認清英文 Balancing (維持多態) vs Stabilizing (淘汰極端)。"
+      }
+    ]
+  },
+
+  // PAGE 5: 27.4
+  {
+    page: 5, code: "27.4", chapter: "Ch 27 族群遺傳學",
+    titleZh: "遺傳漂變",
+    titleEn: "Genetic Drift",
+    type: "公式計算 ＋ 效應對比",
+    ref: "pp. 689–692｜Fig 27.16–27.17",
+    priority: 3, time: "8 分鐘",
+    keywords: ["遺傳漂變 Genetic drift", "Sewall Wright", "固定機率 1/(2N)", "平均固定時間 4N", "瓶頸效應 Bottleneck", "創始者效應 Founder effect"],
+    coreZh: "遺傳漂變是有限族群中的隨機取樣誤差，族群越小波動越劇烈，長期必然導致等位基因固定 (100%) 或丟失 (0%)，降低族群內遺傳多樣性。",
+    coreEn: "Genetic drift is the random fluctuation of allele frequencies due to sampling error in finite populations. Its effects are strongest in small populations, ultimately leading to allele fixation or loss and reduced genetic diversity.",
+    logicChain: "有限族群(N)隨機取樣 → 等位基因頻率隨機波動(N=20 劇烈 vs N=1000 緩慢) → 新中性突變固定率 1/(2N)、耗時 t̄=4N → 極端事件：瓶頸效應(原地驟減) vs 創始者效應(遷徙建新族群)",
+    detailHtml: `
+      <div class="box-green">
+        <div class="box-green-title">📐 遺傳漂變核心公式（雙倍體族群大小 N）</div>
+        <div class="formula-block math">
+          每代預期新突變數 = 2Nμ<br>
+          單一新中性突變的固定機率 = ${frac('1', '2N')}（一般而言，中性等位基因固定機率 = 其當前頻率 p）<br>
+          單一新中性突變被消除機率 = 1 − ${frac('1', '2N')}<br>
+          固定所需平均世代數：<span class="overline">t</span> = 4N
+        </div>
+        <p><strong>💡 關鍵推論（大族群 vs 小族群）：</strong>大族群每代產生的新突變多 (2Nμ 大)，但單一突變被固定的機率極低 (1/2N 小) 且耗時極長 (4N 大)；小族群則相反。有趣的是，<strong>中性演化速率 = (2Nμ) × (1/2N) = μ</strong>，竟與族群大小 N 無關！（銜接 Ch 29.3 木村資生中性理論）</p>
+      </div>
+      <div class="grid-2">
+        <div class="box-sub">
+          <strong>🍾 瓶頸效應 (Bottleneck Effect)</strong><br>
+          • <strong>成因</strong>：天災、疾病、棲地破壞或過度獵殺導致<strong>原地族群規模無差別驟減</strong>。<br>
+          • <strong>經典案例</strong>：<strong>非洲獵豹 (Cheetah)</strong> 約 10,000–12,000 年前經歷嚴重瓶頸，導致現今遺傳多樣性極低（皮膚移植幾乎無排斥）。
+        </div>
+        <div class="box-sub">
+          <strong>⛵ 創始者效應 (Founder Effect)</strong><br>
+          • <strong>成因</strong>：少數個體<strong>遷徙 (Migration)</strong> 至新棲地建立孤立新族群。<br>
+          • <strong>經典案例</strong>：美國賓州蘭開斯特郡<strong>舊秩序阿米什人 (Old Order Amish)</strong>，由 3 對創始夫婦繁衍至 8,000 人，導致隱性侏儒症 <strong>Ellis-van Creveld 症候群</strong>頻率高達 <strong>7%</strong>。
+        </div>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 易錯陷阱</div>
+        <p><strong>瓶頸 vs 創始者如何秒分？</strong> 看有沒有<strong>「遷徙到新地點」</strong>！原地災難驟減＝瓶頸效應；少數個體遷移開拓新殖民地＝創始者效應。兩者都會導致<strong>遺傳變異大幅減少</strong>，且可能讓原本罕見的有害等位基因意外高頻出現。</p>
+      </div>
+    `,
+    textbookCore: "Fig 27.16 模擬比較 N=20 與 N=1000：小族群僅數十代內多數等位基因即達固定 (1.0) 或丟失 (0.0)，大族群則在初始頻率附近微幅震盪。",
+    extendedNote: "遺傳漂變雖然會「減少單一族群內部」的遺傳多樣性，但因為各個孤立小族群隨機固定的等位基因不同，反而會<strong>「增加不同族群之間」的遺傳分化</strong>。",
+    deepAnalysis: "<strong>為什麼考這個？</strong> 考題常將 2Nμ、1/(2N)、4N 結合出計算題，或考驗你能否區分「創始者效應（遺傳漂變）」與「天擇」造成的罕見疾病高頻現象。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>1. Founder effect (創始者效應)：</strong>A form of genetic drift occurring when a small group of individuals migrates to establish a new, isolated population, resulting in reduced genetic variation and potentially high frequencies of rare alleles (e.g., Ellis-van Creveld syndrome in the Old Order Amish).</p>
+        <p><strong>2. 問：為何小族群中的中性突變更容易固定？</strong><br>In a diploid population of size N, a new neutral mutation has an initial frequency of 1/(2N), which equals its fixation probability, and requires an average of 4N generations to reach fixation. Thus, smaller N yields a higher fixation probability and faster fixation time.</p>
+      </div>
+    `,
+    questions: [
+      {
+        q: "某二倍體孤島族群有效大小 N = 50，某基因突變率 μ = 10⁻⁵。求：(1) 每代預期產生幾個新突變？(2) 單一新中性突變最終固定的機率？(3) 若固定，平均需多少世代？",
+        ans: "<strong>(1) 2Nμ = 2(50)(10⁻⁵) = 0.001 個/代；(2) 1/(2N) = 1/100 = 0.01 (1%)；(3) t̄ = 4N = 200 世代</strong>。",
+        trap: "二倍體族群總等位基因數是 <strong>2N</strong>，不是 N！"
+      },
+      {
+        q: "某中性等位基因目前在 N = 500 的族群中頻率為 0.35。在僅有遺傳漂變作用下，它最終固定 (100%) 與最終丟失 (0%) 的機率各為多少？",
+        ans: "<strong>固定機率 = 0.35 (35%)；丟失機率 = 1 − 0.35 = 0.65 (65%)</strong>。",
+        trap: "1/(2N) 只適用「剛出現的單一新突變」；若已存在且頻率為 p，則固定機率直接等於 p。"
+      },
+      {
+        q: "比較非洲獵豹與賓州阿米什人的遺傳多樣性下降事件，兩者分別屬於何種效應？關鍵差異為何？",
+        ans: "獵豹為<strong>瓶頸效應</strong>（原地族群因災難驟減）；阿米什人為<strong>創始者效應</strong>（少數個體遷徙建立新孤立族群）。關鍵差異在於是否涉及遷徙拓殖。",
+        trap: "兩者本質皆為遺傳漂變，且皆非適應性演化。"
+      },
+      {
+        q: "一個大族群分裂成 10 個彼此完全隔離的小族群 (各 N=15)。100 代後（僅考慮中性基因與遺傳漂變），單一族群內的異型合子比例與族群間的遺傳差異會如何變化？",
+        ans: "<strong>單一族群內異型合子大幅下降（趨近 0）</strong>；<strong>不同族群間的遺傳差異大幅增加</strong>（各族群隨機固定不同等位基因）。",
+        trap: "切勿把「族群內變異」與「族群間變異」混為一談。"
+      },
+      {
+        q: "為什麼說「在極小族群中，遺傳漂變甚至可能壓倒微弱的天擇」？",
+        ans: "因為當 N 極小時，隨機取樣誤差造成的等位基因頻率波動幅度遠大於微弱選汰係數 s 的定向推力，導致微害突變也可能被隨機固定，有利突變也可能意外丟失。",
+        trap: "天擇效率取決於 Ns 的乘積，小族群中漂變主導力極強。"
+      }
+    ]
+  },
+
+  // PAGE 6: 27.5
+  {
+    page: 6, code: "27.5", chapter: "Ch 27 族群遺傳學",
+    titleZh: "遷徙與基因流",
+    titleEn: "Migration and Gene Flow",
+    type: "公式計算 ＋ 觀念",
+    ref: "p. 692｜Solved Problem E11",
+    priority: 3, time: "5 分鐘",
+    keywords: ["基因流 Gene flow", "遷徙率 m", "單向遷徙公式", "族群趨同 Homogenization"],
+    coreZh: "基因流必須包含「個體遷徙＋成功繁殖」；單向遷徙使接收族群頻率向捐贈族群靠攏，雙向遷徙則縮減族群間差異並增加族群內多樣性。",
+    coreEn: "Gene flow occurs when migrating individuals successfully reproduce in a recipient population. Unidirectional migration shifts allele frequency by Δp_C = m(p_D − p_R), while bidirectional gene flow reduces inter-population differences and increases intra-population variation.",
+    logicChain: "個體遷徙 ＋ 成功繁殖 ＝ 基因流 → 單向模型 m = N_D / (N_D + N_R) → Δp_C = m(p_D − p_R) → 雙向效應：減小族群間差異、增加族群內多樣性",
+    detailHtml: `
+      <div class="box-green">
+        <div class="box-green-title">📐 單向遷徙核心公式與課本例題</div>
+        <div class="formula-block math">
+          遷徙比例：m = ${frac('遷入個體數 (N<sub>D</sub>)', '混合後族群總數 (N<sub>D</sub> + N<sub>R</sub>)')}<br>
+          等位基因頻率變化量：Δp<sub>C</sub> = m (p<sub>D</sub> − p<sub>R</sub>)<br>
+          混合後新頻率：p<sub>C</sub> = p<sub>R</sub> + Δp<sub>C</sub> = m·p<sub>D</sub> + (1 − m)·p<sub>R</sub>
+        </div>
+        <p><strong>📘 課本例題：</strong>捐贈族群 p<sub>D</sub> = 0.7，接收族群 p<sub>R</sub> = 0.3。20 隻個體遷入原本 80 隻的接收族群。<br>
+        • 混合總數 = 20 + 80 = 100 → <span class="math">m = 20 / 100 = <strong>0.2</strong></span><br>
+        • <span class="math">Δp<sub>C</sub> = 0.2 × (0.7 − 0.3) = <strong>+0.08</strong></span><br>
+        • <span class="math">p<sub>C</sub> = 0.3 + 0.08 = <strong>0.38</strong></span></p>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 兩大必防陷阱</div>
+        <ul class="clean-list">
+          <li><strong>分母陷阱</strong>：計算 m 時，分母是<strong>混合後的總個體數 (N_D + N_R)</strong>，不是原本接收族群人數 N_R！（20/100=0.2，不是 20/80=0.25！）</li>
+          <li><strong>遷徙 ≠ 基因流</strong>：若遷入個體未成功繁殖（例如不育或未交配即死亡），則<strong>沒有發生基因流</strong>。</li>
+        </ul>
+      </div>
+    `,
+    textbookCore: "雙向遷徙 (Bidirectional migration) 有兩大宏觀效應：① <strong>縮減相鄰族群間的等位基因頻率差異</strong>（抵抗種化）；② <strong>增加單一族群內部的遺傳多樣性</strong>（緩解近交衰退）。",
+    extendedNote: "在保育遺傳學中，建立「生態廊道」就是為了人為促進基因流，對抗棲地破碎化帶來的遺傳漂變與近交衰退。",
+    deepAnalysis: "<strong>為什麼考這個？</strong> 單向遷徙公式簡單但分母極易算錯；此外常與遺傳漂變對比：「哪種機制增加族群內變異、減少族群間差異？」（答案：基因流；遺傳漂變則完全相反）。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>問：雙向基因流對相鄰族群的遺傳結構有哪兩大影響？</strong><br>Bidirectional gene flow (1) reduces genetic differences (homogenizes allele frequencies) between neighboring populations, and (2) increases genetic diversity within each individual population by introducing new alleles.</p>
+      </div>
+    `,
+    questions: [
+      {
+        q: "島嶼族群原有 180 隻鳥 (p_R = 0.25)，大陸族群 (p_D = 0.85) 有 20 隻飛來並成功融入繁殖。求混合後島嶼的等位基因頻率 p_C。",
+        ans: "<strong>p_C = 0.31</strong>。<br><strong>計算：</strong>m = 20/(180+20) = 0.1；Δp_C = 0.1×(0.85−0.25) = +0.06；p_C = 0.25 + 0.06 = 0.31。",
+        trap: "分母是 180+20 = 200，不是 180！"
+      },
+      {
+        q: "若捐贈族群 p_D = 0.2，接收族群 p_R = 0.6，混合後測得 p_C = 0.52。請問遷徙比例 m 為多少？",
+        ans: "<strong>m = 0.2 (20%)</strong>。<br><strong>計算：</strong>Δp_C = 0.52 − 0.6 = −0.08 = m(0.2 − 0.6) = −0.4m → m = 0.2。",
+        trap: "注意正負號，p_D < p_R 時 Δp_C 為負值。"
+      },
+      {
+        q: "下列何種情況「最可能」阻止兩個相鄰族群演化成不同物種？(A) 強烈遺傳漂變 (B) 頻繁雙向基因流 (C) 不同方向的定向選汰 (D) 染色體大段倒位",
+        ans: "<strong>(B) 頻繁雙向基因流</strong>。基因流持續混合兩族群基因池，抵消分化。",
+        trap: "基因流是種化 (speciation) 的主要阻力。"
+      },
+      {
+        q: "100 隻北美帝王斑蝶遷徙到某孤島，但因島上缺乏幼蟲食草植物而全數未留下後代。這是否構成基因流？",
+        ans: "<strong>否</strong>。基因流要求遷入個體必須成功繁殖並將等位基因傳遞給接收族群的下一代。",
+        trap: "區分生態學的「遷徙」與遺傳學的「基因流」。"
+      },
+      {
+        q: "比較「基因流」與「遺傳漂變」對 (1) 族群內多樣性 與 (2) 族群間差異 的影響。",
+        ans: "基因流：增加族群內多樣性、減少族群間差異。遺傳漂變：減少族群內多樣性、增加族群間差異。兩者效應完全相反。",
+        trap: "這是選擇題與問答題的超高頻對比考點。"
+      }
+    ]
+  },
+
+  // PAGE 7: 27.6
+  {
+    page: 7, code: "27.6", chapter: "Ch 27 族群遺傳學",
+    titleZh: "非隨機交配與近親繁殖",
+    titleEn: "Nonrandom Mating and Inbreeding",
+    type: "系譜計算 ＋ 族群公式",
+    ref: "pp. 692–694｜Fig 27.18, TIPS Q4",
+    priority: 3, time: "7 分鐘",
+    keywords: ["選型交配 Assortative", "近親繁殖 Inbreeding", "近交係數 F", "Gustave Malécot", "近交衰退 Inbreeding depression", "佛羅里達美洲獅"],
+    coreZh: "近親繁殖不改變等位基因頻率，但提高同源相同 (IBD) 與同型合子比例，使隱性有害基因暴露而導致近交衰退。",
+    coreEn: "Inbreeding increases homozygosity and decreases heterozygosity without altering allele frequencies. The pedigree inbreeding coefficient F = Σ(1/2)ⁿ(1 + F_A) measures the probability that two alleles in an individual are identical by descent.",
+    logicChain: "選型交配(正/負) vs 近/遠親繁殖 → 系譜近交係數 F = Σ(1/2)ⁿ(1+F_A) (n不含目標個體!) → 族群近交公式 AA=p²+fpq, Aa=2pq(1-f) → 隱性有害暴露 → 近交衰退(佛羅里達美洲獅引入德州個體緩解)",
+    detailHtml: `
+      <div class="box-green">
+        <div class="box-green-title">📐 近親繁殖兩大核心公式</div>
+        <div class="formula-block math">
+          1. 系譜層級（Gustave Malécot）：F = Σ (${frac('1', '2')})<sup>n</sup> (1 + F<sub>A</sub>)<br>
+          2. 族群層級：AA = p² + fpq ； Aa = 2pq(1 − f) ； aa = q² + fpq
+        </div>
+        <ul class="clean-list">
+          <li><strong>系譜計算 SOP（n 怎麼數？）</strong>：從目標個體的「父親」出發，往上走到「共同祖先 A」，再往下走到「母親」。<strong>n = 該閉合路徑上的總人數（必含雙親與共同祖先，嚴格不含目標個體本身！）</strong>。若有多條路徑（例如雙共同祖先），全部相加。</li>
+          <li><strong>📘 Fig 27.18 課本例（表兄妹通婚，1 位共同祖先）</strong>：父 → 祖父/母 → 共同祖先 → 姨/舅 → 母，路徑人數 <strong>n = 5</strong> → <span class="math">F = (1/2)⁵ = 1/32 = <strong>3.125%</strong></span>。（若該共同祖先為帶因者 Cc，目標個體因同源相同為 cc 的機率為 <span class="math">F/2 = <strong>1.56%</strong></span>）。</li>
+          <li><strong>📘 TIPS Q4 進階例（雙共同祖先且其中一位祖先自身近交 F<sub>A</sub> = 0.03）</strong>：若兩條路徑皆 n = 5，則 <span class="math">F = (1/2)⁵(1 + 0.03) + (1/2)⁵(1 + 0) = 0.03219 + 0.03125 = <strong>0.0634</strong></span>。</li>
+          <li><strong>📘 族群近交例</strong>：p = 0.8, q = 0.2, f = 0.25（f &gt; 0 近交，f &lt; 0 遠交）：<br>
+          <span class="math">AA = 0.64 + 0.25(0.16) = <strong>0.68</strong></span>；<span class="math">Aa = 2(0.8)(0.2)(0.75) = <strong>0.24</strong></span>；<span class="math">aa = 0.04 + 0.25(0.16) = <strong>0.08</strong></span>（總和 = 1.00）。</li>
+        </ul>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 兩大必殺陷阱</div>
+        <ul class="clean-list">
+          <li><strong>數 n 絕對不能把目標個體算進去！</strong> 表兄妹通婚（若雙共同祖先，即一般表兄妹）是 2 條 n=5 路徑 → F = 2 × (1/32) = 1/16 (6.25%)；若只有 1 位共同祖先（半表兄妹）則是 1/32。</li>
+          <li><strong>近交衰退案例</strong>：<strong>佛羅里達美洲獅 (<em>Felis concolor coryi</em>)</strong> 因棲地萎縮嚴重近交，出現隱睪、精子異常與心臟缺陷；保育學家引入<strong>德州美洲獅</strong>進行遠親繁殖 (outbreeding) 成功緩解。</li>
+        </ul>
+      </div>
+    `,
+    textbookCore: "正選型交配 (Positive assortative mating，表型相似者交配) 增加該性狀的同型合子；負選型交配 (Negative/Disassortative) 增加異型合子。近親繁殖則會影響「全基因組」所有基因座。",
+    extendedNote: "近交係數 f 的另一個定義是「異型合子相較於 HWE 預期值的減少比例」：<span class='math'>f = (H<sub>exp</sub> − H<sub>obs</sub>) / H<sub>exp</sub></span>。",
+    deepAnalysis: "<strong>為什麼考這個？</strong> Malécot 路徑公式與族群近交公式幾乎是必考計算題，特別容易在「雙共同祖先漏算一條路徑」或「把目標個體算進 n」處設陷阱。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>1. Inbreeding depression (近交衰退)：</strong>A decrease in the average fitness (survival and fertility) of inbred individuals caused by increased homozygosity, which exposes deleterious recessive alleles.</p>
+        <p><strong>2. 區分正選型交配與近親繁殖：</strong>Positive assortative mating increases homozygosity only at loci affecting the chosen phenotype, whereas inbreeding increases homozygosity across the entire genome.</p>
+      </div>
+    `,
+    questions: [
+      {
+        q: "一對全兄妹 (full siblings，共享父母 2 位共同祖先，祖先皆無近交) 交配，其子代的近交係數 F 為何？",
+        ans: "<strong>F = 1/4 = 0.25 (25%)</strong>。<br><strong>計算：</strong>經由共同父親路徑為「父→共同父→母」(n=3)，經由共同母親路徑亦為 n=3。F = (1/2)³ + (1/2)³ = 1/8 + 1/8 = 1/4。",
+        trap: "全兄妹有「兩位」共同祖先，別只算一條路徑！"
+      },
+      {
+        q: "某族群 p = 0.6, q = 0.4，實測基因型頻率為 AA = 0.48, Aa = 0.24, aa = 0.28。求該族群的近交係數 f。",
+        ans: "<strong>f = 0.5</strong>。<br><strong>計算：</strong>HWE 預期 Aa = 2pq = 2(0.6)(0.4) = 0.48。實際 Aa = 2pq(1−f) = 0.24 → 1−f = 0.5 → f = 0.5。",
+        trap: "用 Aa = 2pq(1−f) 反推 f 是最快且最不易錯的方法。"
+      },
+      {
+        q: "若一對表兄妹（2 位共同祖父母，皆無近交）結婚，其子代 F = 1/16。請問這代表該子代得到某隱性遺傳病的機率就是 1/16 嗎？",
+        ans: "<strong>不是！</strong> F = 1/16 代表「任意基因座的兩個等位基因來自同一祖先（同源相同）的機率」。要發病還需乘上該祖先攜帶有害隱性等位基因並傳遞的機率（例如若單一祖先確定為帶因者，則為 F/2）。",
+        trap: "F 是同源相同 (IBD) 機率，不是直接的發病率。"
+      },
+      {
+        q: "保育生物學家引入德州美洲獅到佛羅里達美洲獅族群，這利用了哪兩項遺傳學機制來拯救族群？",
+        ans: "<strong>基因流 (Gene flow)</strong> 與 <strong>遠親繁殖 (Outbreeding)</strong>，藉此增加異型合子比例、遮蔽隱性有害等位基因並恢復遺傳多樣性。",
+        trap: "這屬於「遺傳拯救 (genetic rescue)」，直接對抗近交衰退。"
+      },
+      {
+        q: "若一族群為「負選型交配」（偏好與表型不同者交配），其族群近交係數 f 的正負號為何？Aa 頻率會高於還是低於 2pq？",
+        ans: "<strong>f &lt; 0（負值）</strong>；<strong>Aa 頻率高於 2pq</strong>。",
+        trap: "f > 0 表示近交（異型合子過少），f < 0 表示遠交（異型合子過多）。"
+      }
+    ]
+  },
+
+  // PAGE 8: 27.7
+  {
+    page: 8, code: "27.7", chapter: "Ch 27 族群遺傳學",
+    titleZh: "新遺傳變異來源與 DNA 指紋",
+    titleEn: "Sources of New Genetic Variation & DNA Fingerprinting",
+    type: "實驗技術 ＋ 公式",
+    ref: "pp. 694–699｜Table 27.2, Fig 27.19–27.22, TIPS Q5",
+    priority: 2, time: "4 分鐘",
+    keywords: ["突變率 μ", "外顯子洗牌 Exon shuffling", "水平基因轉移 HGT", "微衛星 Microsatellite/STR", "DNA 鏈滑動", "DNA 指紋圖譜"],
+    coreZh: "單向突變改變頻率極慢；基因組演化另仰賴外顯子洗牌、水平基因轉移與重複序列（STR 鏈滑動高突變率），後者成為現代 DNA 身分與親子鑑定的核心。",
+    coreEn: "New genetic variation arises from point mutations, exon shuffling, horizontal gene transfer (HGT), and repetitive sequences (microsatellites/minisatellites mutated via DNA strand slippage), which enable modern PCR-based DNA profiling.",
+    logicChain: "新變異來源(Table 27.2) → 單向突變 (1−μ)^t = p_t/p_0 (極慢) → 外顯子洗牌(新蛋白域) ＋ HGT(原核 20–30%) → 微衛星 STR(1–6 bp, 鏈滑動) → 現代 PCR 螢光波峰親子鑑定",
+    detailHtml: `
+      <div class="box-green">
+        <div class="box-green-title">📐 單向突變公式與課本例題</div>
+        <div class="formula-block math">
+          單代變化：Δq = μp ； 多代累積：(1 − μ)<sup>t</sup> = ${frac('p<sub>t</sub>', 'p<sub>0</sub>')}
+        </div>
+        <p><strong>📘 課本例題：</strong>初始 p<sub>0</sub> = 0.8，μ = 10⁻⁵/代，經過 t = 1,000 代後：<br>
+        <span class="math">p<sub>t</sub> = 0.8 × (1 − 10⁻⁵)<sup>1000</sup> ≈ <strong>0.792</strong></span> → 1,000 代僅下降 0.008，證明單靠突變極慢！</p>
+      </div>
+      <div class="grid-2">
+        <div class="box-sub">
+          <strong>🧬 基因組創新機制</strong>
+          <ul class="clean-list">
+            <li><strong>外顯子洗牌 (Exon shuffling)</strong>：透過非同源重組或轉位子，將不同基因的外顯子重新組合出新功能域（如<strong>糖皮質素受體</strong>）。</li>
+            <li><strong>水平基因轉移 (HGT)</strong>：佔原核生物 <strong>20–30%</strong> 變異來源（大腸桿菌/沙門氏菌約 17%），快速傳播抗藥性與致病性。</li>
+          </ul>
+        </div>
+        <div class="box-sub">
+          <strong>🔁 重複序列與 DNA 指紋 (Alec Jeffreys)</strong>
+          <ul class="clean-list">
+            <li><strong>微衛星 (Microsatellite / STR)</strong>：重複單位 <strong>1–6 bp</strong>，總長 &lt; 數百 bp（如人類 (CA)<sub>N</sub>）。</li>
+            <li><strong>小衛星 (Minisatellite)</strong>：重複單位 <strong>6–80 bp</strong>，總長 1–20 kbp（如端粒 DNA 6 bp、總長 15 kbp）。</li>
+            <li><strong>突變機制</strong>：DNA 複製時形成髮夾結構導致 <strong>DNA 鏈滑動 (DNA strand slippage)</strong>。</li>
+            <li><strong>現代技術 (Fig 27.22)</strong>：PCR 螢光標記自動化微衛星波峰；隨機匹配機率可達 <span class="math">(1/4)²⁰ ≈ 10⁻¹²</span>。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 親子鑑定判讀鐵則</div>
+        <p>子代每一個 STR 基因座的兩個波峰（或條帶），必有 <strong>50% 來自母親、50% 來自生父</strong>。判讀時先劃掉與母親相符的條帶，剩餘的「父系必備條帶」候選父親必須<strong>全部具備</strong>；只要有一個基因座不符即可排除！</p>
+      </div>
+    `,
+    textbookCore: "Table 27.2 列出 10 大變異來源，包含獨立分配、互換、種間雜交、原核基因轉移、點突變、基因複製、染色體變異、外顯子洗牌、HGT 與重複序列。",
+    extendedNote: "STR 的突變率（約 10⁻³–10⁻⁴）遠高於一般點突變（10⁻⁶），因此多態性極高，極適合用於個體身分與親子鑑定。",
+    deepAnalysis: "<strong>為什麼考這個？</strong> 親子鑑定電泳圖/波峰圖是經典實驗判讀題；微衛星 vs 小衛星的長度與鏈滑動機制則是高頻選擇題。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>1. DNA strand slippage：</strong>During DNA replication of tandem repeats (such as microsatellites), the newly synthesized or template strand can loop out (forming a hairpin), causing the addition or deletion of repeat units.</p>
+        <p><strong>2. 親子鑑定判讀句型：</strong>Every STR allele present in the child must be inherited from either the mother or the biological father. After accounting for maternal alleles, any alleged father lacking a required paternal allele is excluded.</p>
+      </div>
+    `,
+    questions: [
+      {
+        q: "比較 Microsatellite (STR) 與 Minisatellite 的重複單位長度、總長度與主要突變機制。",
+        ans: "<strong>Microsatellite</strong>：重複單位 1–6 bp，總長 &lt; 數百 bp；<strong>Minisatellite</strong>：重複單位 6–80 bp，總長 1–20 kbp。兩者皆可因複製時 <strong>DNA 鏈滑動 (DNA strand slippage)</strong> 改變重複次數。",
+        trap: "別把兩者的「微 (Micro)」與「小 (Mini)」大小搞反，Micro 比 Mini 更短！"
+      },
+      {
+        q: "親子鑑定中，某 STR 基因座母親為 (10, 14)，孩子為 (12, 14)。候選父親 A 為 (10, 12)，候選父親 B 為 (11, 14)。誰可以被排除？",
+        ans: "<strong>候選父親 B 被排除</strong>。孩子的 14 來自母親，故必從生父繼承 <strong>12</strong>；B 缺乏 12 因此排除，A 具備 12 則無法排除。",
+        trap: "不要因為 B 有 14 就誤以為 B 符合，14 已經是母親提供的了！"
+      },
+      {
+        q: "為何現代法醫 DNA 圖譜偏好使用「PCR 放大多個微衛星 (STR) 並以螢光波峰分析」，而非早期 Alec Jeffreys 的南方墨點法？",
+        ans: "PCR 僅需極微量甚至部分降解的 DNA 樣本、速度快、自動化程度高，且同時檢測多個獨立 STR 基因座可將隨機匹配機率降至 10⁻¹² 以下。",
+        trap: "傳統 RFLP/南方墨點需要大量完整 DNA。"
+      },
+      {
+        q: "某基因 A→a 單向突變率 μ = 10⁻⁴，初始 p_0 = 1.0。試問經過 100 代後，p_100 約為多少？",
+        ans: "<strong>p_100 = 1.0 × (1 − 10⁻⁴)¹⁰⁰ ≈ 0.990</strong>。即使突變率高達 10⁻⁴，100 代也僅改變 1%。",
+        trap: "公式為 (1−μ)^t，近似值約為 1 − tμ。"
+      },
+      {
+        q: "外顯子洗牌 (Exon shuffling) 如何幫助真核生物快速演化出新蛋白質？",
+        ans: "它將不同基因中編碼特定功能域 (domains) 的外顯子透過非同源重組或轉位子重新拼接，無須從頭累積點突變即可創造具新功能組合的蛋白質（如糖皮質素受體）。",
+        trap: "原核生物缺乏大量內含子，主要靠 HGT 與基因複製而非外顯子洗牌。"
+      }
+    ]
+  },
+
+  // PAGE 9: 28.1
+  {
+    page: 9, code: "28.1", chapter: "Ch 28 複雜與數量性狀",
+    titleZh: "複雜與數量性狀總覽",
+    titleEn: "Overview of Complex and Quantitative Traits",
+    type: "觀念分類",
+    ref: "pp. 707–709｜Table 28.1, Fig 28.1",
+    priority: 1, time: "4 分鐘",
+    keywords: ["數量性狀 Quantitative", "連續性狀 Continuous", "計數性狀 Meristic", "閾值性狀 Threshold", "常態分布 Normal distribution"],
+    coreZh: "多數解剖、生理、行為與人類複雜疾病受多基因與環境共同影響，表現為連續、計數或閾值性狀，族群分布常呈鐘形常態曲線。",
+    coreEn: "Complex (quantitative) traits are influenced by multiple genes and environmental factors, categorized into continuous, meristic (counted), and threshold traits, typically displaying a bell-shaped normal distribution in populations.",
+    logicChain: "多基因 ＋ 環境因子 → 複雜/數量性狀 → 三大類型(連續/計數/閾值) vs 孟德爾不連續性狀 → 族群頻率呈現鐘形常態分布",
+    detailHtml: `
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>性狀類型</th><th>定義與特徵</th><th>課本實例</th></tr></thead>
+          <tbody>
+            <tr><td><strong>連續性狀 Continuous</strong></td><td>表型可取任意實數測量值，無固定間隔。</td><td>身高、體重、玉米穗長、果蠅腹長。</td></tr>
+            <tr><td><strong>計數性狀 Meristic</strong></td><td>表型以整數計數表示，但仍受多基因與環境影響。</td><td><strong>果蠅剛毛數 (bristle number)</strong>、產仔數、魚鰭條數。</td></tr>
+            <tr><td><strong>閾值性狀 Threshold</strong></td><td>表面呈「有/無」二元表型，但底層潛在風險呈連續分布，<strong>超過閾值才發病</strong>。</td><td><strong>第 2 型糖尿病</strong>、心臟病、某些癌症、唇顎裂。</td></tr>
+            <tr><td><strong>不連續性狀 Discontinuous</strong></td><td>單基因孟德爾遺傳，表型分類截然分明。</td><td>孟德爾豌豆紫花/白花、ABO 血型。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 易錯辨析</div>
+        <p><strong>糖尿病看似「有病/沒病」，為什麼歸類在數量性狀？</strong> 因為它屬於<strong>閾值性狀 (Threshold trait)</strong>，由多個風險基因與飲食/運動環境累積決定潛在易感性，超過臨界閾值才會表現疾病。</p>
+      </div>
+    `,
+    textbookCore: "Table 28.1 涵蓋四大面向的複雜性狀：解剖 (身高)、生理 (血壓)、行為 (求偶行為)、複雜疾病 (心臟病、癌症、糖尿病)。",
+    extendedNote: "當基因數增加且環境變異介入時，直方圖的階梯會變得平滑，最終形成鐘形常態分布 (Fig 28.1)。",
+    deepAnalysis: "<strong>為什麼考這個？</strong> 選擇題常考「果蠅剛毛數」屬計數性狀、「糖尿病」屬閾值性狀的分類辨析。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>Threshold trait (閾值性狀)：</strong>A quantitative trait that is expressed as discrete categories (e.g., affected vs. unaffected), but whose underlying liability is continuously distributed due to multiple genes and environmental factors; the trait manifests only when liability exceeds a critical threshold.</p>
+      </div>
+    `,
+    questions: [
+      { q: "果蠅腹部的剛毛數目屬於哪一類數量性狀？(A) 連續性狀 (B) 計數性狀 (C) 閾值性狀 (D) 不連續孟德爾性狀", ans: "<strong>(B) 計數性狀 (Meristic trait)</strong>，因為剛毛數必為整數，但受多基因與環境調控。", trap: "別因它只能取整數就誤判為單基因不連續性狀。" },
+      { q: "為何第 2 型糖尿病被歸類為「複雜性狀」而非單基因孟德爾疾病？", ans: "它屬於<strong>閾值性狀</strong>，受多個易感基因與環境因子（飲食、肥胖）共同累積，超過閾值才發病。", trap: "「有病/無病」的二元外觀不等於單基因控制。" },
+      { q: "數量性狀在大型族群中的頻率分布通常呈現什麼形狀？", ans: "<strong>鐘形常態分布 (Bell-shaped normal distribution)</strong>，多數個體集中於平均值附近，極端表型較少。", trap: "前提是族群具遺傳多樣性且未受極端分裂選汰。" },
+      { q: "列舉 Brooker Table 28.1 中複雜性狀的四大生物學類別。", ans: "解剖性狀 (Anatomical)、生理性狀 (Physiological)、行為性狀 (Behavioral) 與複雜疾病 (Complex diseases)。", trap: "行為與疾病皆包含在複雜性狀範疇內。" },
+      { q: "連續性狀與不連續性狀最核心的遺傳架構差異為何？", ans: "不連續性狀通常由單一（或極少數）主效基因決定，表型分界清晰；連續性狀由許多微效基因（多基因）與環境交互作用決定，表型呈連續譜。", trap: "單基因若受強烈環境影響也可能呈現連續分布，但典型連續性狀為多基因。" }
+    ]
+  },
+
+  // PAGE 10: 28.2
+  {
+    page: 10, code: "28.2", chapter: "Ch 28 複雜與數量性狀",
+    titleZh: "評估數量性狀的統計方法",
+    titleEn: "Statistical Methods for Evaluating Quantitative Traits",
+    type: "統計公式 ＋ 顯著性判讀",
+    ref: "pp. 709–712｜Fig 28.2, Table 28.2",
+    priority: 3, time: "8 分鐘",
+    keywords: ["平均數 X̄", "變異數 V_X", "標準差 SD", "常態分布經驗法則", "共變異數 CoV", "相關係數 r"],
+    coreZh: "數量遺傳學仰賴生物統計（Galton & Pearson）量化族群分布與雙變數關聯，但「統計顯著相關」絕不等同於「因果關係」。",
+    coreEn: "Quantitative genetics uses mean (X̄), variance (V_X), standard deviation (SD), covariance (CoV), and the correlation coefficient (r) to describe trait distributions and associations, though correlation never automatically implies causation.",
+    logicChain: "樣本分布(X̄, V_X 分母 N−1, SD=√V_X) → 常態經驗法則(±1/2/3 SD: 68.3%/95.4%/99.7%) → 雙變數共變異數 CoV → 相關係數 r (−1~+1) → df = N−2 檢定顯著性 → 相關 ≠ 因果",
+    detailHtml: `
+      <div class="box-green">
+        <div class="box-green-title">📐 生物統計核心公式與課本例題</div>
+        <div class="formula-block math">
+          樣本變異數：V<sub>X</sub> = ${frac('Σ f<sub>i</sub>(X<sub>i</sub> − <span class="overline">X</span>)²', 'N − 1')} ； 標準差：SD = √V<sub>X</sub><br>
+          共變異數：CoV<sub>(X,Y)</sub> = ${frac('Σ (X<sub>i</sub> − <span class="overline">X</span>)(Y<sub>i</sub> − <span class="overline">Y</span>)', 'N − 1')} ； 相關係數：r = ${frac('CoV<sub>(X,Y)</sub>', 'SD<sub>X</sub> · SD<sub>Y</sub>')} （範圍 −1 到 +1，df = N − 2）
+        </div>
+        <div class="grid-2">
+          <div class="box-sub">
+            <strong>🌽 課本例 1：玉米穗長 (N=10)</strong><br>
+            <span class="math"><span class="overline">X</span> = 15 cm</span>，<span class="math">Σ(X<sub>i</sub>−<span class="overline">X</span>)² = 12</span> → <span class="math">V<sub>X</sub> = 12 / (10−1) = <strong>1.33 cm²</strong></span> → <span class="math">SD = √1.33 = <strong>1.15 cm</strong></span>。<br>
+            <strong>🪰 課本例 2：果蠅腹長常態分布</strong><br>
+            平均 2.0 mm，SD = 0.3 mm。求 ≥ 2.6 mm 比例：<br>
+            2.6 = 2.0 + 2(0.3)（即 <strong>+2 SD 以上</strong>）。±2 SD 涵蓋 95.4%，雙尾剩 4.6%，故單側右尾 = <strong>(100% − 95.4%) / 2 = 2.3%</strong>。
+          </div>
+          <div class="box-sub">
+            <strong>🐄 課本例 3：母牛與子代體重相關 (Table 28.2)</strong><br>
+            • N = 10 對：算出 <strong>r = 0.237</strong>，自由度 <strong>df = N − 2 = 8</strong>，5% 臨界值為 0.632 → <strong>不顯著</strong>。<br>
+            • 若樣本放大至 <strong>N = 1,000</strong>（r 仍為 0.237），因 df 變極大，臨界值大幅下降，即達 <strong>1% 高度顯著</strong>！<br>
+            • <strong>常態經驗法則</strong>：±1 SD = <strong>68.3%</strong>、±2 SD = <strong>95.4%</strong>、±3 SD = <strong>99.7%</strong>。
+          </div>
+        </div>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 三大考場陷阱</div>
+        <ul class="clean-list">
+          <li><strong>自由度不同</strong>：樣本變異數分母是 <strong>N − 1</strong>；相關係數 r 查表顯著性的自由度是 <strong>df = N − 2</strong>！</li>
+          <li><strong>單尾 vs 雙尾</strong>：問「大於 +2 SD」要除以 2（2.3%），不要直接寫 4.6%！</li>
+          <li><strong>相關 ≠ 因果</strong>：母牛與子代體重正相關，除了遺傳因素外，也可能是因為<strong>共享相同的飼養環境與營養</strong>。</li>
+        </ul>
+      </div>
+    `,
+    textbookCore: "Francis Galton 與 Karl Pearson 奠定了生物統計學 (Biometrics) 基礎，使數量遺傳學得以用數學精準分析連續性狀。",
+    extendedNote: "樣本數 N 越大，即使很小的相關係數 r 也可能達到統計顯著，因此在解讀數據時必須同時看「效應量 r」與「顯著性 P 值」。",
+    deepAnalysis: "<strong>為什麼考這個？</strong> 常態分布單尾比例計算（果蠅腹長類型題）與「r 顯著性受 N 影響＋相關不等於因果」是 28.2 的必考題型。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>問：為何親代與子代體重呈顯著正相關 (r > 0) 仍不足以證明該性狀完全由基因決定？</strong><br>A significant positive correlation does not prove causation. Parents and offspring often share similar environments (e.g., diet, habitat), which can independently create a positive phenotypic correlation.</p>
+      </div>
+    `,
+    questions: [
+      { q: "某族群身高呈常態分布，平均 170 cm，SD = 6 cm。請問身高介於 158 cm 到 176 cm 之間的個體約佔百分之多少？", ans: "<strong>81.85%</strong>。<br><strong>計算：</strong>158 cm 為 −2 SD（左側至平均佔 95.4%/2 = 47.7%）；176 cm 為 +1 SD（平均至右側佔 68.3%/2 = 34.15%）。總計 47.7% + 34.15% = 81.85%。", trap: "不對稱區間必須拆成左半與右半分別除以 2 再相加！" },
+      { q: "測得 5 株植物高度為 10, 12, 14, 16, 18 cm。求樣本變異數 V_X 與標準差 SD。", ans: "<strong>V_X = 10 cm²，SD = 3.16 cm</strong>。<br><strong>計算：</strong>X̄ = 14；離均差平方和 = 16+4+0+4+16 = 40；V_X = 40 / (5−1) = 10；SD = √10 ≈ 3.16。", trap: "分母是 N−1 = 4，切勿除以 5！" },
+      { q: "已知 CoV_(X,Y) = 12，V_X = 16，V_Y = 25。求相關係數 r。", ans: "<strong>r = 0.60</strong>。<br><strong>計算：</strong>SD_X = √16 = 4，SD_Y = √25 = 5；r = 12 / (4×5) = 12/20 = 0.60。", trap: "題目給的是變異數 V，代入 r 公式前必須先開根號成 SD！" },
+      { q: "在檢定 20 對親代與子代的相關係數 r 是否顯著時，查表應使用多少自由度 (df)？", ans: "<strong>df = N − 2 = 18</strong>。", trap: "相關係數檢定的 df 是 N − 2（因為估計了兩個參數/線性回歸斜率與截距）。" },
+      { q: "若母牛與子代體重相關係數 r = 0.237 在 N = 10 時不顯著，但在 N = 1000 時達 1% 顯著，這說明了什麼統計原則？", ans: "增大樣本數 N 會提高統計檢定力 (statistical power)，降低判定顯著所需的臨界 r 值；但 r = 0.237 本身代表的關聯強度並未改變。", trap: "顯著性高不代表 r 接近 1。" }
+    ]
+  },
+
+  // PAGE 11: 28.3
+  {
+    page: 11, code: "28.3", chapter: "Ch 28 複雜與數量性狀",
+    titleZh: "多基因遺傳",
+    titleEn: "Polygenic Inheritance",
+    type: "經典實驗 ＋ 觀念",
+    ref: "pp. 712–715｜Fig 28.3–28.4",
+    priority: 2, time: "5 分鐘",
+    keywords: ["多基因遺傳 Polygenic", "Nilsson-Ehle (1909)", "加性效應 Additive", "麵包小麥穎殼色", "連續分布"],
+    coreZh: "Nilsson-Ehle 證明多基因加性遺傳仍完全遵守孟德爾定律；當參與基因數越多且環境效應介入時，離散的表型等級會重疊成連續分布。",
+    coreEn: "Nilsson-Ehle (1909) demonstrated that polygenic traits with additive alleles follow Mendelian segregation; as the number of contributing genes and environmental variance increase, phenotypic classes overlap to form a continuous distribution.",
+    logicChain: "Nilsson-Ehle 麵包小麥(2 基因加性) → F2 呈 1:4:6:4:1 (5 等級) → 基因數 n 增加 (2n+1 等級) ＋ 環境變異重疊 → 形成無法用棋盤方格區分的連續常態分布",
+    detailHtml: `
+      <div class="box-green">
+        <div class="box-green-title">🌾 Nilsson-Ehle (1909) 麵包小麥 (<em>Triticum aestivum</em>) 穎殼色實驗</div>
+        <ul class="clean-list">
+          <li><strong>親代雜交</strong>：深紅 (<em>R₁R₁R₂R₂</em>) × 白色 (<em>r₁r₁r₂r₂</em>) → F1 全為中紅 (<em>R₁r₁R₂r₂</em>)。</li>
+          <li><strong>F2 分布（2 基因加性效應）</strong>：依所含顯性加性等位基因 (<em>R</em>) 數目（4, 3, 2, 1, 0 個），呈現 <strong>1 : 4 : 6 : 4 : 1</strong> 共 <strong>5 個表型等級</strong>（白穎僅佔 1/16）。</li>
+          <li><strong>基因數與表型等級規律 (Fig 28.4)</strong>：
+            <br>• 1 基因：1 : 2 : 1（3 等級，極端佔 1/4）
+            <br>• 2 基因：1 : 4 : 6 : 4 : 1（5 等級，極端佔 1/16）
+            <br>• 3 基因：1 : 6 : 15 : 20 : 15 : 6 : 1（7 等級，極端佔 1/64）
+            <br>• 一般化：<strong>n 個加性基因 → 2n + 1 個表型等級，極端同型合子比例 = (1/4)<sup>n</sup></strong>。
+          </li>
+        </ul>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 易錯提醒</div>
+        <p>多基因遺傳<strong>並沒有違反孟德爾定律</strong>！每一個基因座依然獨立遵守分離律與自由配合律，只是單一基因的效應太小，加上環境變異造成相鄰基因型表型重疊，因此無法用傳統棋盤方格直接推算基因型。</p>
+      </div>
+    `,
+    textbookCore: "Fig 28.4 視覺化展示了從 1 基因、2 基因、3 基因到加上環境變異後，直方圖如何平滑演變成鐘形常態曲線。",
+    extendedNote: "若題目在 F2 中觀察到極端表型佔 1/256，可立即反推 (1/4)ⁿ = 1/256 → <strong>n = 4 個加性基因</strong>！",
+    deepAnalysis: "<strong>為什麼考這個？</strong> 利用 F2 極端表型比例反推控制基因數 n，是遺傳學最經典的秒殺計算題。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>問：為何多基因性狀在自然族群中呈現連續分布而非明顯的離散等級？</strong><br>As the number of additive genes increases, the number of phenotypic classes grows (2n + 1) while the difference between adjacent classes shrinks. Combined with environmental variation, the phenotypic distributions of different genotypes overlap, producing a smooth continuous curve.</p>
+      </div>
+    `,
+    questions: [
+      { q: "某植物果實重量由 3 個加性基因控制（無環境影響），最重 80g (AABBCC) × 最輕 20g (aabbcc)。求每個大寫等位基因貢獻幾克？F2 中重 50g 的個體比例為何？", ans: "<strong>每個大寫等位基因貢獻 10g；F2 中 50g 佔 20/64 (5/16)</strong>。<br><strong>計算：</strong>(80−20)/6 = 10g/等位基因。50g 需 3 個大寫等位基因，在 3 基因 F2 (1:6:15:20:15:6:1) 中佔 20/64。", trap: "總共有 6 個等位基因位點，不是 3 個！" },
+      { q: "在多基因加性遺傳雜交中，若 F2 出現與最極端親本相同表型的比例約為 1/256，請問至少涉及幾個基因座？", ans: "<strong>4 個基因座</strong>。因為 (1/4)⁴ = 1/256。", trap: "若同時算兩端極端總和則是 2/256，審題要看清是「單一極端」還是「兩端極端」。" },
+      { q: "Nilsson-Ehle 的小麥實驗在遺傳學史上有何重大意義？", ans: "它解決了孟德爾學派與生物統計學派的爭論，證明<strong>連續變異的數量性狀同樣是由遵守孟德爾定律的多個基因控制</strong>。", trap: "不要誤以為多基因遺傳屬於非孟德爾遺傳（如母系遺傳）。" },
+      { q: "當環境變異增大時，3 基因控制的數量性狀在 F2 的頻率分布圖會發生什麼變化？", ans: "原本 7 個離散的峰會因為各基因型表型範圍變寬而彼此重疊，最終融合成單一平滑的鐘形常態曲線。", trap: "環境變異不改變基因數，但會模糊基因型間的界線。" },
+      { q: "若 2 個加性基因控制高度，F2 呈現 1:4:6:4:1。這前提假設了這兩個基因座之間沒有什麼關係？", ans: "沒有<strong>連鎖 (linkage)</strong>（獨立分配），且沒有<strong>顯隱性/上位效應</strong>（純加性）。", trap: "緊密連鎖會改變 F2 的 1:4:6:4:1 比例。" }
+    ]
+  },
+
+  // PAGE 12: 28.4
+  {
+    page: 12, code: "28.4", chapter: "Ch 28 複雜與數量性狀",
+    titleZh: "數量性狀基因座定位 (QTL Mapping)",
+    titleEn: "Identification of Genes: QTL Mapping",
+    type: "實驗技術 ＋ 連鎖判讀",
+    ref: "pp. 715–717｜Fig 28.5",
+    priority: 2, time: "6 分鐘",
+    keywords: ["QTL 數量性狀基因座", "分子標記 RFLP/STR/SNP", "高度近交純品系", "回交 Backcross", "Paterson (1988) 番茄"],
+    coreZh: "QTL 定位利用「緊密連鎖的分子標記與 QTL 在減數分裂時不易互換」的原理，透過純品系雜交與回交統計，將影響數量性狀的基因區段定位到染色體上。",
+    coreEn: "QTL mapping identifies chromosomal regions containing genes affecting quantitative traits by crossing two inbred lines differing in both the trait and molecular markers (RFLP/STR/SNP), then testing for statistical association between markers and phenotypes in backcross or F2 progeny.",
+    logicChain: "選兩高度近交純品系(性狀與標記皆不同) → 雜交得 F1 → 回交親本 → 測子代表型與分子標記 → 緊密連鎖者高度關聯(如 Fig 28.5 的 2A/5A/11A/19A)，遠距因互換失去關聯(14A)",
+    detailHtml: `
+      <div class="box-green">
+        <div class="box-green-title">🍅 QTL 定位標準流程與 Paterson (1988) 經典實驗</div>
+        <ol class="clean-list">
+          <li><strong>Step 1 選親本</strong>：挑選兩個<strong>高度近交純品系</strong>，必須同時滿足「數量性狀差異極大（如大果 vs 小果）」且「全基因組分子標記（RFLP、微衛星或 SNP）多態性不同」。</li>
+          <li><strong>Step 2 雜交與回交</strong>：親本雜交得異型合子 F1，再將 F1 與其中一親本回交 (Backcross)（或自交得 F2），讓染色體在減數分裂中發生重組。</li>
+          <li><strong>Step 3 統計關聯判讀 (Fig 28.5)</strong>：比較帶有標記 A 與不帶標記 A 的子代平均果重。若某標記（如 <strong>2A, 5A, 11A, 19A</strong>）與大果高度顯著關聯，表示其附近存在 QTL；若距離太遠（如 <strong>14A</strong>），因減數分裂頻繁互換而失去關聯。</li>
+        </ol>
+        <p style="margin-top:8px;"><strong>📘 Paterson et al. (1988) 番茄實驗</strong>：分析 <strong>237 株</strong>回交番茄與 <strong>70 個 RFLP 標記</strong> → 成功定位出 <strong>6 個果重 QTL、4 個可溶性固形物 QTL、5 個果實 pH 值 QTL</strong>。</p>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 技術限制與易錯點</div>
+        <p><strong>QTL 是一個「染色體區段」，不是單一精確基因！</strong> 一個 QTL 區段內可能包含一或多個緊密連鎖且影響該性狀的基因；若要精準找出單一基因，仍需後續精細定位 (fine mapping) 與功能驗證。</p>
+      </div>
+    `,
+    textbookCore: "QTL 定位之所以有效，全靠「遺傳連鎖 (Genetic linkage)」：分子標記本身通常不影響表型，它只是搭在 QTL 旁邊的「路標」。",
+    extendedNote: "在無法進行人為雜交的人類研究中，科學家改用全基因組關聯分析 (GWAS) 掃描大量 SNP 與複雜疾病的關聯。",
+    deepAnalysis: "<strong>為什麼考這個？</strong> 考題常給出一張分子標記與平均表型的統計表，要求你判斷哪幾個標記最靠近 QTL，並解釋為何同一染色體上的遠端標記 (如 14A) 不顯著。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>問：為何 Fig 28.5 中位於同一條染色體上的標記 14A 沒有與大果表型顯著關聯？</strong><br>Because marker 14A is located too far from the QTL on the chromosome; frequent crossing over during meiosis separates the marker from the QTL, eliminating any statistical association with fruit size.</p>
+      </div>
+    `,
+    questions: [
+      { q: "進行 QTL 定位時，親本品系必須具備哪兩個關鍵條件？", ans: "(1) 必須是高度近交純品系且在<strong>目標數量性狀上有顯著差異</strong>；(2) 在全基因組的<strong>分子標記 (RFLP/STR/SNP) 上具有不同等位基因</strong>。", trap: "若兩親本分子標記相同，就無法追蹤子代染色體區段的來源！" },
+      { q: "在 QTL 定位中，分子標記 (如 RFLP) 本身一定是造成果實變大的功能基因嗎？", ans: "<strong>不是</strong>。分子標記大多位於非編碼區，僅作為與 QTL <strong>緊密連鎖</strong>的染色體路標。", trap: "切勿把標記誤認為致病/控性狀基因本體。" },
+      { q: "Paterson (1988) 的番茄實驗定位出 6 個果重 QTL，這是否代表番茄果重「精確地」只由 6 個基因決定？", ans: "<strong>不是</strong>。每個 QTL 是可能含有一或多個緊密連鎖基因的染色體區段，且微效 QTL 可能因樣本數或標記密度不足而未被偵測。", trap: "QTL 數量 ≠ 精確基因數量。" },
+      { q: "若要提高 QTL 定位的解析度（縮小染色體候選區段），應採取哪兩種策略？", ans: "(1) <strong>增加回交/F2 子代樣本數</strong>（捕捉更多重組事件）；(2) <strong>增加分子標記密度</strong>。", trap: "重組事件越多，越能把無關的鄰近區域切掉。" },
+      { q: "若在 Fig 28.5 中，帶有標記 5A 的子代平均果重顯著大於不帶 5A 者，但標記 14A 無顯著差異，這代表什麼？", ans: "標記 5A 與控制大果的 QTL <strong>緊密連鎖</strong>；標記 14A 則與該 QTL 距離甚遠（或位於不同染色體），因自由配合或頻繁互換而無關聯。", trap: "即使在同一條染色體上，距離 ≥ 50 cM 表現也如同獨立分配。" }
+    ]
+  },
+
+  // PAGE 13: 28.5
+  {
+    page: 13, code: "28.5", chapter: "Ch 28 複雜與數量性狀",
+    titleZh: "遺傳率",
+    titleEn: "Heritability",
+    type: "核心計算 ＋ 必考迷思",
+    ref: "pp. 717–722｜Fig 28.6–28.8, Table 28.3, Exp 28A",
+    priority: 3, time: "10 分鐘",
+    keywords: ["廣義遺傳率 h²_B", "狹義遺傳率 h²_N", "V_P = V_G + V_E", "G×E 交互作用", "G↔E 關聯", "Exp 28A Holt 指紋"],
+    coreZh: "遺傳率衡量「特定族群在特定環境下」表型變異數中由遺傳（廣義 V_G）或加性遺傳（狹義 V_A）貢獻的比例，絕不能套用於單一個體或跨環境外推。",
+    coreEn: "Heritability quantifies the proportion of phenotypic variance (V_P) in a specific population and environment attributable to total genetic variance (broad-sense, h²_B = V_G/V_P) or additive genetic variance (narrow-sense, h²_N = V_A/V_P).",
+    logicChain: "V_P = V_G + V_E (+ V_G×E) → 純品系 V_G=0 故 V_P=V_E → V_G = V_A + V_D + V_I → 廣義 h²_B = V_G/V_P vs 狹義 h²_N = V_A/V_P → 親屬相關 h²_N = r_obs / r_exp (Exp 28A 指紋) → 嚴防個體/跨環境迷思",
+    detailHtml: `
+      <div class="box-green">
+        <div class="box-green-title">📐 遺傳率核心公式與課本例題</div>
+        <div class="formula-block math">
+          V<sub>P</sub> = V<sub>G</sub> + V<sub>E</sub> ； V<sub>G</sub> = V<sub>A</sub> (加性) + V<sub>D</sub> (顯性) + V<sub>I</sub> (上位)<br>
+          廣義遺傳率：h²<sub>B</sub> = ${frac('V<sub>G</sub>', 'V<sub>P</sub>')} ； 狹義遺傳率：h²<sub>N</sub> = ${frac('V<sub>A</sub>', 'V<sub>P</sub>')}<br>
+          親屬相關估算：h²<sub>N</sub> = ${frac('r<sub>obs</sub>', 'r<sub>exp</sub>')} （同卵雙胞胎 r<sub>exp</sub>=<strong>1.0</strong>；親代-子代/全同胞/異卵=<strong>0.5</strong>；祖孫/半同胞/叔侄=<strong>0.25</strong>）
+        </div>
+        <ul class="clean-list">
+          <li><strong>📘 小鼠體重例（純品系求 V<sub>E</sub>）</strong>：高度近交純品系 V<sub>G</sub> = 0，測得 V<sub>P</sub> = 15 g² ⇒ <strong>V<sub>E</sub> = 15 g²</strong>。同環境下異質族群 V<sub>P</sub> = 22 g² ⇒ V<sub>G</sub> = 22 − 15 = <strong>7 g²</strong> ⇒ <span class="math">h²<sub>B</sub> = 7/22 = <strong>0.32</strong></span>。</li>
+          <li><strong>📘 家禽蛋重例</strong>：親代與子代觀察相關 r<sub>obs</sub> = 0.30（r<sub>exp</sub> = 0.5）⇒ <span class="math">h²<sub>N</sub> = 0.30 / 0.5 = <strong>0.60</strong></span>。</li>
+          <li><strong>📘 Exp 28A Sarah Holt (1961) 人類指紋脊線數</strong>：Bonnevie 計數法（弓形 0、箕形 1、斗形 2 個三叉點 triradius）。同卵雙胞胎 r<sub>obs</sub> = <strong>0.95</strong>、異卵雙胞胎 r<sub>obs</sub> = <strong>0.49</strong> ⇒ 平均 <strong>h²<sub>N</sub> = 0.97</strong>！同卵顯著高於異卵，成功排除共同家庭環境干擾。</li>
+        </ul>
+      </div>
+      <div class="grid-2">
+        <div class="box-sub">
+          <strong>🔀 G×E 交互作用 (Interaction)</strong><br>
+          不同基因型對「同一環境變化」的反應方向或幅度不同（反應規範線交叉或不平行）。<br>
+          • 課本例：植物礦物質吸收 (Fig 28.6)；Vieira &amp; Mackay 果蠅品系 A/B 雌雄在不同溫度下的壽命表現完全不同 (Table 28.3)。
+        </div>
+        <div class="box-sub">
+          <strong>🔗 G↔E 關聯 (Association/Correlation)</strong><br>
+          特定基因型「非隨機」分布於特定環境中（例如高智商父母同時提供基因與豐富書籍環境）。<br>
+          • 排除方法：<strong>雙胞胎研究 (同卵 vs 異卵)</strong> 或 <strong>領養研究 (Adoption studies)</strong>。
+        </div>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 遺傳率四大必考迷思（是非題常客！）</div>
+        <ol class="clean-list">
+          <li><strong>「身高遺傳率 0.8 代表你身高有 80% 是基因決定的」→ 錯！</strong> 遺傳率只描述「族群變異數的比例」，不適用於單一個體。</li>
+          <li><strong>「遺傳率高代表環境無法改變該性狀」→ 錯！</strong> 即使 h² = 1.0，改變環境（如改善營養）仍可大幅提升全族群平均身高。</li>
+          <li><strong>「純品系在均勻環境下遺傳率很高」→ 錯！</strong> 純品系 V<sub>G</sub> = 0，故遺傳率 <strong>h² = 0</strong>！</li>
+          <li><strong>「不能跨族群外推」</strong>：A 族群內遺傳率高，絕不能推論 A 與 B 兩族群的平均差異是由基因造成的。</li>
+        </ol>
+      </div>
+    `,
+    textbookCore: "為什麼育種與演化最重視「狹義遺傳率 h²_N = V_A / V_P」？因為親代傳給子代的是單倍體「等位基因（加性效應 V_A）」，而非完整的顯性或上位基因型組合 (V_D, V_I)！",
+    extendedNote: "如果環境變得極度均勻 (V_E → 0)，即使基因變異沒變，遺傳率 h² 也會趨近 1.0；反之環境變動劇烈 (V_E 變大)，h² 就會下降。",
+    deepAnalysis: "<strong>為什麼考這個？</strong> 本節是 Ch 28 權重最高的一節！計算題考純品系 V_G=0 與 r_obs/r_exp，觀念題必考遺傳率迷思與 G×E vs G↔E 區分。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>1. Broad-sense vs. Narrow-sense heritability：</strong>Broad-sense heritability (h²_B = V_G/V_P) measures the proportion of phenotypic variance due to all genetic factors (additive, dominance, epistatic), whereas narrow-sense heritability (h²_N = V_A/V_P) includes only additive genetic variance, which is most relevant for predicting response to selection.</p>
+        <p><strong>2. Exp 28A 為何同卵雙胞胎 r=0.95 遠高於異卵 r=0.49 能排除共同環境干擾？</strong><br>Both identical (MZ) and fraternal (DZ) twins share similar family environments, yet MZ twins share 100% of their genes while DZ twins share 50%. The nearly two-fold higher correlation in MZ twins confirms a strong genetic (additive) basis for fingerprint ridge count.</p>
+      </div>
+    `,
+    questions: [
+      { q: "某異質玉米族群株高 V_P = 40 cm²，其中 V_A = 16、V_D = 6、V_I = 2、V_E = 16。求廣義遺傳率 h²_B 與狹義遺傳率 h²_N。", ans: "<strong>h²_B = 0.60；h²_N = 0.40</strong>。<br><strong>計算：</strong>V_G = 16+6+2 = 24 → h²_B = 24/40 = 0.60；h²_N = V_A/V_P = 16/40 = 0.40。", trap: "別把 V_D 和 V_I 算進狹義遺傳率 h²_N 中！" },
+      { q: "測得半同胞 (half-siblings) 間某性狀的觀察相關係數 r_obs = 0.15。估算其狹義遺傳率 h²_N。", ans: "<strong>h²_N = 0.60</strong>。<br><strong>計算：</strong>半同胞 r_exp = 0.25 → h²_N = 0.15 / 0.25 = 0.60。", trap: "牢記半同胞與祖孫的 r_exp 皆為 0.25，全同胞為 0.50。" },
+      { q: "在一個基因完全相同的高度近交純品系小鼠族群中，體重的廣義遺傳率 h²_B 為多少？", ans: "<strong>h²_B = 0</strong>。因為純品系所有個體基因型相同，V_G = 0，所有觀察到的表型差異皆來自環境 (V_P = V_E)。", trap: "不要誤以為「純品系基因很純所以遺傳率 = 1」！恰恰相反，h² = 0！" },
+      { q: "若兩品系果蠅在 18°C 時品系 A 壽命較長，但在 28°C 時品系 B 壽命反超品系 A，這現象稱為什麼？", ans: "<strong>基因型-環境交互作用 (Genotype-environment interaction, G×E)</strong>。", trap: "別與 G↔E 關聯混淆；G×E 強調不同基因型對同一環境改變的反應不同。" },
+      { q: "為何某性狀的狹義遺傳率 h²_N 永遠不可能大於廣義遺傳率 h²_B？", ans: "因為 V_G = V_A + V_D + V_I，且變異數必為非負值，故 V_A ≤ V_G，因此 h²_N ≤ h²_B。", trap: "僅當無顯性與上位效應 (V_D = V_I = 0) 時，兩者才相等。" }
+    ]
+  },
+
+  // PAGE 14: 28.6
+  {
+    page: 14, code: "28.6", chapter: "Ch 28 複雜與數量性狀",
+    titleZh: "選擇育種與雜種優勢",
+    titleEn: "Selective Breeding and Heterosis",
+    type: "育種家方程式 ＋ 假說對比",
+    ref: "pp. 722–726｜Fig 28.9–28.12",
+    priority: 3, time: "7 分鐘",
+    keywords: ["實現遺傳率 h²_N = R/S", "育種家方程式 R = h²_N·S", "選育極限 Selection limit", "雜種優勢 Heterosis", "顯性假說", "超顯性假說"],
+    coreZh: "育種家方程式 R = h²_N·S 用於預測人工選育成效；長期選育會遇選育極限，而雜交近交品系可產生雜種優勢（顯性 vs 超顯性假說）。",
+    coreEn: "The breeder's equation (R = h²_N · S) predicts the response to artificial selection using realized heritability. Long-term selection eventually hits a selection limit, whereas crossing inbred lines produces heterosis explained by the dominance or overdominance hypothesis.",
+    logicChain: "人擇(家犬 Igf1 / 野生芥菜 6 蔬菜 / 伊利諾玉米 80 代) → 育種家方程式 R = h²_N · S → 選育極限(2 大原因) → 雜種優勢(水稻 +15–20%) → 顯性假說 vs 超顯性假說",
+    detailHtml: `
+      <div class="box-green">
+        <div class="box-green-title">📐 實現遺傳率與育種家方程式</div>
+        <div class="formula-block math">
+          選汰差 (Selection differential)：S = <span class="overline">X</span><sub>p</sub> − <span class="overline">X</span><br>
+          選汰反應 (Response to selection)：R = <span class="overline">X</span><sub>o</sub> − <span class="overline">X</span><br>
+          實現遺傳率：h²<sub>N</sub> = ${frac('R', 'S')} = ${frac('<span class="overline">X</span><sub>o</sub> − <span class="overline">X</span>', '<span class="overline">X</span><sub>p</sub> − <span class="overline">X</span>')} ⇒ <strong>R = h²<sub>N</sub> · S</strong>
+        </div>
+        <ul class="clean-list">
+          <li><strong>📘 果蠅剛毛例（求實現遺傳率）</strong>：原族群 <span class="math"><span class="overline">X</span> = 37.5</span>，選育親本 <span class="math"><span class="overline">X</span><sub>p</sub> = 40.0</span>，子代 <span class="math"><span class="overline">X</span><sub>o</sub> = 38.7</span> ⇒ <span class="math">S = 2.5, R = 1.2</span> ⇒ <span class="math">h²<sub>N</sub> = 1.2 / 2.5 = <strong>0.48</strong></span>。</li>
+          <li><strong>📘 馬鈴薯產量預測例</strong>：<span class="math">h²<sub>N</sub> = 0.42</span>，原族群 <span class="math"><span class="overline">X</span> = 1.4</span> 磅，選兩親本 1.9 與 2.1 磅（平均 <span class="math"><span class="overline">X</span><sub>p</sub> = 2.0</span>，故 S = 0.6）⇒ <span class="math">R = 0.42 × 0.6 = 0.252</span> ⇒ 預測子代 <span class="math"><span class="overline">X</span><sub>o</sub> = 1.4 + 0.252 = <strong>1.65 磅</strong></span>。</li>
+        </ul>
+      </div>
+      <div class="grid-2">
+        <div class="box-sub">
+          <strong>🛑 選育極限 (Selection Limit) 兩大原因</strong>
+          <ol class="clean-list">
+            <li>族群趨近單態性，<strong>加性遺傳變異耗盡 (V<sub>A</sub> → 0, h²<sub>N</sub> → 0)</strong>。</li>
+            <li>持續選育的等位基因對<strong>平均適應度 (生育力/存活率) 產生負面影響</strong>（天擇反制人擇）。</li>
+          </ol>
+          <p style="font-size:0.86rem;margin-top:6px;"><em>經典案例</em>：家犬（源自灰狼，<em>Igf1</em> 基因調控小型犬體型）；野生芥菜 (<em>Brassica oleracea</em>) 衍生 6 種蔬菜；伊利諾玉米含油量 80 代雙向選育（4–6% → &gt;18% 與 &lt;1%）。</p>
+        </div>
+        <div class="box-sub">
+          <strong>🌾 雜種優勢 (Heterosis) 兩大假說</strong>
+          <ul class="clean-list">
+            <li><strong>顯性假說 (Dominance, Davenport 1908)</strong>：兩近交品系各帶不同隱性微害基因（AAbb × aaBB → AaBb），雜交後顯性基因彼此遮蔽有害隱性基因（<strong>水稻</strong>雜交增產 15–20% 支持此假說）。</li>
+            <li><strong>超顯性假說 (Overdominance, Shull &amp; East 1908)</strong>：單一基因座的異型合子 (A₁A₂) 本身表現即優於任一同型合子（<strong>玉米</strong>產量 QTL 支持）。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 計算陷阱</div>
+        <p>算出 R 之後，<strong>別忘了加回原族群平均 <span class="math"><span class="overline">X</span></span></strong> 才是預測的子代平均 <span class="math"><span class="overline">X</span><sub>o</sub></span>！</p>
+      </div>
+    `,
+    textbookCore: "人擇 (Artificial selection) 與天擇機制相同，差別僅在於決定誰能繁殖的標準是「人類偏好」而非「自然適應度」。",
+    extendedNote: "在農業上，農民每年必須向種子商重新購買 F1 雜交種子，因為 F1 自交產生的 F2 會發生基因分離，使雜種優勢大幅衰退。",
+    deepAnalysis: "<strong>為什麼考這個？</strong> 育種家方程式是 Ch 28 最穩定的計算送分題；雜種優勢的兩大假說（顯性 vs 超顯性）則是高頻申論對比題。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>問：解釋雜種優勢的顯性假說與超顯性假說有何不同？</strong><br>The dominance hypothesis (Davenport) proposes that crossing two inbred lines masks different deleterious recessive alleles in the F1 hybrid (AAbb × aaBB → AaBb). The overdominance hypothesis (Shull &amp; East) proposes that heterozygotes (A₁A₂) at individual loci are intrinsically superior to either homozygote.</p>
+      </div>
+    `,
+    questions: [
+      { q: "某牧場乳牛平均日產乳量 20 kg，狹義遺傳率 h²_N = 0.30。若挑選平均日產 28 kg 的親本繁殖，預測下一代平均日產乳量為何？", ans: "<strong>22.4 kg</strong>。<br><strong>計算：</strong>S = 28 − 20 = 8 kg；R = 0.30 × 8 = 2.4 kg；X̄_o = 20 + 2.4 = 22.4 kg。", trap: "別只寫 2.4 kg，題目問的是「下一代平均產乳量」！" },
+      { q: "伊利諾玉米連續 80 代高油選育後若進入停滯期（選育極限），可能由哪兩個遺傳原因造成？", ans: "(1) 有利等位基因已固定，加性遺傳變異耗盡 (h²_N → 0)；(2) 過高含油量對玉米存活率或結實率產生負面影響，遭天擇抵消。", trap: "兩個原因在申論題中務必同時寫出。" },
+      { q: "為什麼水稻 F1 雜交種增產 15–20%，但農民若留種播種 F2，產量會明顯下降？", ans: "F2 會因減數分裂分離出許多隱性微害同型合子（顯性假說）並喪失異型合子比例（超顯性假說），導致雜種優勢衰退。", trap: "雜種優勢在 F1 最高，F2 開始衰退。" },
+      { q: "家犬體型差異極大（吉娃娃 vs 大丹犬），Brooker 教材指出哪一個關鍵基因的變異與小型犬體型高度相關？", ans: "<strong><em>Igf1</em> (類胰島素生長因子-1) 基因</strong>。", trap: "記住家犬源自灰狼，且單一主效基因 <em>Igf1</em> 即可造成顯著體型差異。" },
+      { q: "若某性狀的實現遺傳率為 0，當育種家施加極大的選汰差 S = +10 時，子代平均表型會如何變化？", ans: "<strong>不變（R = 0，子代平均仍等於原族群平均）</strong>。沒有加性遺傳變異，選育就無效。", trap: "R = 0 × 10 = 0。" }
+    ]
+  },
+
+  // PAGE 15: 29.1
+  {
+    page: 15, code: "29.1", chapter: "Ch 29 演化遺傳學",
+    titleZh: "物種起源",
+    titleEn: "Origin of Species",
+    type: "分類對比 ＋ 種化模式",
+    ref: "pp. 732–738｜Table 29.1–29.2, Fig 29.1–29.4",
+    priority: 3, time: "10 分鐘",
+    keywords: ["生殖隔離 RIMs", "合子前 vs 合子後", "一般譜系概念", "分支演化 Cladogenesis", "異域/鄰域/同域種化", "多倍體 Polyploidy"],
+    coreZh: "物種鑑定需整合多重證據（一般譜系概念）；分支種化透過生殖隔離形成新物種，依地理分布分為異域、鄰域與同域三大模式。",
+    coreEn: "Speciation primarily occurs via cladogenesis when reproductive isolating mechanisms (prezygotic or postzygotic) evolve between populations through allopatric, parapatric, or sympatric pathways.",
+    logicChain: "達爾文(變異+天擇) → 物種鑑定 5 特徵與限制 → 生殖隔離(合子前 5 / 合子後 3) → 一般譜系概念(de Queiroz) → 分支種化：異域(大峽谷松鼠) / 鄰域(雜交帶倒位) / 同域(鼬瓣花多倍體、蘋果實蠅)",
+    detailHtml: `
+      <div class="grid-2">
+        <div class="box-sub">
+          <strong>🚧 Table 29.1 生殖隔離機制 (RIMs)</strong>
+          <ul class="clean-list">
+            <li><strong>合子前 (Prezygotic, 5 種)</strong>：① 棲地隔離 (Habitat)、② 時間隔離 (Temporal)、③ 性/行為隔離 (Behavioral，如東西草地鷚歌聲)、④ 機械隔離 (Mechanical)、⑤ 配子隔離 (Gametic)。</li>
+            <li><strong>合子後 (Postzygotic, 3 種)</strong>：① 雜種不活 (Hybrid inviability)、② 雜種不育 (Hybrid sterility，如騾子)、③ 雜種崩潰 (Hybrid breakdown，F1 可育但 F2 衰退)。</li>
+          </ul>
+        </div>
+        <div class="box-sub">
+          <strong>🔍 物種概念與鑑定限制</strong>
+          <ul class="clean-list">
+            <li><strong>形態限制</strong>：同種異形（箭毒蛙 <em>Dendrobates tinctorius</em>）、異種同形（東西草地鷚 <em>Sturnella</em>）。</li>
+            <li><strong>生殖隔離 4 缺點</strong>：異域難測、自然雜交仍維持物種（絲蘭 <em>Yucca</em>）、不適用無性細菌、不適用滅絕化石。</li>
+            <li><strong>四大概念</strong>：生物(Mayr 1942)、演化(Simpson 1961)、生態(Van Valen 1976)、<strong>一般譜系概念 (de Queiroz 1998，整合多重證據)</strong>。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>分支種化模式 (Table 29.2)</th><th>地理關係與核心機制</th><th>課本經典案例</th></tr></thead>
+          <tbody>
+            <tr><td><strong>異域種化 Allopatric</strong></td><td>地理阻隔完全切斷基因流（最常見）；或經由<strong>創始者效應</strong>快速種化。</td><td>大峽谷南北緣羚羊松鼠 (<em>Ammospermophilus harrisi</em> vs <em>A. leucurus</em>)。</td></tr>
+            <tr><td><strong>鄰域種化 Parapatric</strong></td><td>分布區部分重疊，雜交帶形成<strong>低適應度雜種</strong>（如染色體大段倒位造成減數分裂互換異常不育）。</td><td>環境梯度相鄰族群之雜交帶。</td></tr>
+            <tr><td><strong>同域種化 Sympatric</strong></td><td>無地理阻隔，同一區域突發隔離：① 植物<strong>多倍體</strong>；② 動物<strong>生態/寄主轉換</strong>。</td><td>① 異源四倍體鼬瓣花 (<em>Galeopsis tetrahit</em>, 2n=32) 與二倍體親本 (2n=16) 雜交產不育三倍體。<br>② 北美<strong>蘋果實蠅</strong> (<em>Rhagoletis pomonella</em>) 轉寄主蘋果樹造成<strong>時間隔離</strong>。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 易錯陷阱</div>
+        <p><strong>前進演化 (Anagenesis) vs 分支演化 (Cladogenesis)</strong>：前者是單一譜系隨時間演變（物種總數不增），後者是分支成多個物種（增加生物多樣性的主流）。</p>
+      </div>
+    `,
+    textbookCore: "達爾文受 Lyell 均變論、小獵犬號觀察與 Malthus 人口論啟發，於 1858 年與 Wallace 共同發表天擇演化論。",
+    extendedNote: "植物同域種化極常透過異源多倍體 (Allopolyploidy) 在短短 1–2 代內瞬間完成生殖隔離！",
+    deepAnalysis: "<strong>為什麼考這個？</strong> 生殖隔離分類（合子前 vs 合子後）與三大種化模式配對案例（大峽谷松鼠、鼬瓣花、蘋果實蠅）幾乎每考必出。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>1. Biological species concept 4 大限制：</strong>Cannot be easily tested in allopatric populations, fails for species that hybridize in nature (e.g., <em>Yucca</em>), does not apply to asexual organisms (e.g., bacteria), and cannot be applied to extinct fossils.</p>
+        <p><strong>2. 蘋果實蠅同域種化機制：</strong>Some populations of <em>Rhagoletis pomonella</em> shifted from hawthorn to introduced apple trees. Because apples ripen earlier than hawthorns, temporal isolation evolved within the same geographic area, reducing gene flow.</p>
+      </div>
+    `,
+    questions: [
+      { q: "馬與驢雜交產生的騾子健康存活但無法繁殖，這屬於哪一類生殖隔離？", ans: "<strong>合子後隔離 — 雜種不育 (Postzygotic — Hybrid sterility)</strong>。", trap: "別選雜種崩潰（那是 F1 可育但 F2 衰退）。" },
+      { q: "異源四倍體鼬瓣花 (2n=32) 與二倍體親本 (2n=16) 生長在同一區域，為何兩者之間存在立即的生殖隔離？屬於哪種種化？", ans: "雜交後代為<strong>三倍體 (3n=24)</strong>，減數分裂染色體配對異常而不育（合子後隔離）；這屬於<strong>同域種化 (Sympatric speciation)</strong>。", trap: "多倍體是植物同域種化的經典機制。" },
+      { q: "東西草地鷚外觀幾乎一模一樣，但因求偶歌聲不同而不交配。這說明了哪種物種鑑定標準的限制，以及哪種生殖隔離？", ans: "說明<strong>形態特徵</strong>的限制（異種同形）；屬於<strong>合子前—性/行為隔離 (Behavioral isolation)</strong>。", trap: "歌聲隔離發生在交配前，屬合子前隔離。" },
+      { q: "大峽谷南北緣的羚羊松鼠分別演化成 <em>A. harrisi</em> 與 <em>A. leucurus</em>，屬於何種種化模式？", ans: "<strong>異域種化 (Allopatric speciation)</strong>，由地理阻隔切斷基因流所致。", trap: "地理阻隔＝異域。" },
+      { q: "為什麼 de Queiroz (1998) 提出「一般譜系概念 (General lineage concept)」來取代單一物種定義？", ans: "因為不同物種在演化過程中獲得生殖隔離、形態差異與生態分化的時間點不同，一般譜系概念將物種定義為獨立演化的譜系，並整合所有多重證據來界定。", trap: "記憶關鍵詞：整合多重證據 (integrates multiple criteria)。" }
+    ]
+  },
+
+  // PAGE 16: 29.2
+  {
+    page: 16, code: "29.2", chapter: "Ch 29 演化遺傳學",
+    titleZh: "系統發育樹",
+    titleEn: "Phylogenetic Trees",
+    type: "UPGMA 矩陣計算 ＋ 建樹法對比",
+    ref: "pp. 738–746｜Fig 29.5–29.10",
+    priority: 3, time: "10 分鐘",
+    keywords: ["單系群 Monophyletic", "支序分析 Cladistics", "共有衍徵 Synapomorphy", "簡約原則 Parsimony", "UPGMA 分子鐘", "生命之網 Web of life"],
+    coreZh: "系統發育樹重建同源演化關係：支序分析依共有衍徵與簡約原則建樹，表型分類學 UPGMA 則依距離矩陣與線性分子鐘假設聚類。",
+    coreEn: "Phylogenetic trees depict evolutionary relationships based on homology. Cladistics uses shared derived characters (synapomorphies) and parsimony, whereas phenetics (UPGMA) clusters taxa by overall genetic distance assuming a constant molecular clock.",
+    logicChain: "同源性(蝙蝠翼/人臂) → 單系群(Clade) → 支序分析(外群/共有衍徵/簡約原則選最少突變) vs 表型分類(UPGMA 線性分子鐘算距離) → 最大似然/貝氏法 → 16S/18S rRNA 三域與七大超群 → HGT 生命之網",
+    detailHtml: `
+      <div class="grid-2">
+        <div class="box-sub">
+          <strong>🌿 支序分析 (Cladistics, Willi Hennig)</strong>
+          <ul class="clean-list">
+            <li>重視<strong>演化歷程</strong>，區分祖徵 (ancestral) 與<strong>共有衍徵 (synapomorphy)</strong>。</li>
+            <li>設定<strong>外群 (Outgroup)</strong> 與內群 (Ingroup) 以定極性。</li>
+            <li>依<strong>簡約原則 (Principle of parsimony)</strong> 選取需要<strong>最少演化突變步驟</strong>的樹（Fig 29.6–29.7 三棵樹分別需 7、6、5 次突變 → 選 <strong>Tree 3</strong>）。</li>
+          </ul>
+        </div>
+        <div class="box-sub">
+          <strong>📊 表型分類學 (Phenetics — UPGMA)</strong>
+          <ul class="clean-list">
+            <li>僅看<strong>整體相似度/遺傳距離</strong>，<strong>假設線性分子鐘（各分支演化速率恆定）</strong>！</li>
+            <li><strong>其他進階法</strong>：<strong>最大似然法 (ML)</strong>＝給定樹與模型求觀察數據機率；<strong>貝氏法 (Bayesian)</strong>＝給定數據與模型求樹正確的機率。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box-green">
+        <div class="box-green-title">🧮 UPGMA 靈長類 10,000 bp 矩陣完整計算示範 (Fig 29.8)</div>
+        <ol class="clean-list">
+          <li><strong>Step 1 找最小差異對</strong>：人 (H) 與黑猩猩 (C) 差異最小 = <strong>145 bp</strong> → 兩分支各分一半：<span class="math">145 / 2 = 72.5 bp</span> ⇒ 分支長 = <strong>0.725%</strong>。</li>
+          <li><strong>Step 2 合併 (H,C) 算到大猩猩 (G) 平均距離</strong>：G–H = 151，G–C = 157 → 平均 = <span class="math">(151 + 157) / 2 = 154 bp</span> → 除以 2 = 77 bp ⇒ 節點深度 = <strong>0.77%</strong>。</li>
+          <li><strong>Step 3 依序合併</strong>：紅毛猩猩 = <strong>1.49%</strong>；恆河猴 = <strong>3.69%</strong>。</li>
+        </ol>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 16S/18S rRNA 與生命之網必考重點</div>
+        <ul class="clean-list">
+          <li><strong>為何選 16S/18S rRNA？</strong> ① 所有細胞生物普及皆有、② 功能關鍵故演變極慢（適合古老演化）、③ 長度夠長資訊量大。</li>
+          <li><strong>Carl Woese (1977) 三域與真核七大超群</strong>：<strong>動物與真菌同屬 Opisthokonta</strong>（親緣比植物更近！）；植物在 Land plants and algal relatives；原生生物分散於多個超群（非單系群）。</li>
+          <li><strong>生命之網 (Web of life)</strong>：早期單細胞時期<strong>水平基因轉移 (HGT)</strong> 與內共生（粒線體、葉綠體）極普遍，網狀結構比單純樹狀更貼近早期演化。</li>
+        </ul>
+      </div>
+    `,
+    textbookCore: "同源性 (Homology，蝙蝠翼/人臂/貓前肢源自共祖) 才能用來建樹；非同源的趨同演化（蝙蝠翼 vs 昆蟲翅）會誤導建樹。",
+    extendedNote: "單系群 (Monophyletic group / Clade) 必須包含「共同祖先及其<strong>所有</strong>後代」，缺一不可。",
+    deepAnalysis: "<strong>為什麼考這個？</strong> UPGMA 距離除以 2 的步驟與簡約原則選樹是 29.2 兩大計算題；動物與真菌同屬 Opisthokonta 則是極易選錯的細節題。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>1. Principle of parsimony (簡約原則)：</strong>The cladistic criterion that selects the phylogenetic tree requiring the fewest evolutionary changes (mutations) to explain the observed data.</p>
+        <p><strong>2. 區分最大似然法 (ML) 與貝氏法 (Bayesian)：</strong>Maximum likelihood calculates the probability of observing the given data assuming a specific tree and evolutionary model, whereas Bayesian inference calculates the probability that a tree is correct given the observed data and model.</p>
+      </div>
+    `,
+    questions: [
+      { q: "在 UPGMA 建樹中，物種 A 與 B 的 DNA 序列差異為 4.0%，C 與 A 差 6.0%，C 與 B 差 8.0%。求 (A,B) 節點深度與 C 加入後的節點深度。", ans: "<strong>(A,B) 深度 = 2.0%；C 加入後深度 = 3.5%</strong>。<br><strong>計算：</strong>4.0%/2 = 2.0%；C 到 (A,B) 平均距離 = (6.0+8.0)/2 = 7.0% → 除以 2 = 3.5%。", trap: "UPGMA 假設雙分支等速演化，節點深度務必「除以 2」！" },
+      { q: "在真核生物七大超群中，真菌 (Fungi) 與下列何者的親緣關係最近？(A) 植物 (B) 動物 (C) 褐藻 (D) 變形蟲", ans: "<strong>(B) 動物</strong>，兩者同屬 <strong>Opisthokonta</strong> 超群。", trap: "傳統直覺常誤以為真菌離植物較近！" },
+      { q: "比較「支序分析 (Cladistics)」與「UPGMA」最核心的方法論前提差異。", ans: "支序分析只用<strong>共有衍徵</strong>並依簡約原則建樹，不假設分子鐘；UPGMA 使用整體距離矩陣，必須假設<strong>線性分子鐘（恆定演化速率）</strong>。", trap: "若各分支演化速率差異很大，UPGMA 容易建出錯誤的樹。" },
+      { q: "為何說「原生生物 (Protists)」不是一個單系群 (Monophyletic group)？", ans: "因為原生生物分散在多個真核超群中，若要包含所有原生生物的共同祖先，就必須把植物、動物與真菌也納進來。", trap: "單系群必須包含共同祖先及其「所有」後代。" },
+      { q: "為什麼早期生命演化常被形容為「生命之網 (Web of life)」而非單純的「生命之樹」？", ans: "因為早期單細胞生物間發生極頻繁的<strong>水平基因轉移 (HGT)</strong>，以及真核生物透過內共生獲得粒線體與葉綠體，使基因譜系呈網狀交織。", trap: "垂直遺傳構成樹，水平轉移構成網。" }
+    ]
+  },
+
+  // PAGE 17: 29.3
+  {
+    page: 17, code: "29.3", chapter: "Ch 29 演化遺傳學",
+    titleZh: "分子演化",
+    titleEn: "Molecular Evolution",
+    type: "理論 ＋ 分子鐘 ＋ 染色體演化",
+    ref: "pp. 746–755｜Fig 29.11–29.17, Exp 29A",
+    priority: 3, time: "10 分鐘",
+    keywords: ["直系同源 Orthologs", "旁系同源 Paralogs", "Exp 29A 恐鳥/奇異鳥", "木村資生中性理論", "分子鐘 Molecular clock", "羅伯遜易位與共線性"],
+    coreZh: "分子演化比較直系/旁系同源基因與古 DNA；木村資生中性理論指出多數分子變異靠漂變累積，奠定分子鐘基礎，而染色體重排與古多倍體則推動基因組宏觀演化。",
+    coreEn: "Molecular evolution compares orthologs and paralogs, uses neutral theory (Kimura) and molecular clocks to estimate divergence times, and tracks genome evolution via chromosomal rearrangements (e.g., human chromosome 2 fusion) and synteny.",
+    logicChain: "Orthologs(不同物種) vs Paralogs(同物種基因複製) → Exp 29A 古 DNA(奇異鳥近澳洲/非洲走禽→兩次殖民) → 木村資生中性理論 5 原則 ＋ 太田近中性 → 分子鐘(2%/百萬年)與 4 大干擾 → 染色體融合(人2號)與禾本科共線性",
+    detailHtml: `
+      <div class="grid-2">
+        <div class="box-sub">
+          <strong>🧬 直系同源 vs 旁系同源</strong>
+          <ul class="clean-list">
+            <li><strong>Orthologs (直系同源)</strong>：不同物種中源自共同祖先的同源基因（因種化分開）。例：人與馬的 α-globin 僅差 <strong>18/141</strong>、β-globin 差 <strong>25/146</strong>。</li>
+            <li><strong>Paralogs (旁系同源)</strong>：同一物種內經由<strong>基因複製</strong>產生的同源基因。例：人類 α 與 β-globin 差 <strong>84/146</strong> → 證明基因複製（400 mya）遠早於哺乳類種化（&lt;200 mya）！</li>
+          </ul>
+          <strong>🦴 Exp 29A 古 DNA / 分子古生物學</strong><br>
+          1984 斑驢 (Quagga) 首例；Cooper &amp; Pääbo 用 PCR 放大粒線體 <strong>12S rRNA</strong> 比較紐西蘭滅絕恐鳥 (Moas)、奇異鳥 (Kiwis) 與澳洲鴯鶓/食火雞、非洲鴕鳥 → 驚人發現<strong>奇異鳥與澳洲/非洲走禽更近</strong>，推論走禽祖先曾<strong>兩次獨立殖民紐西蘭</strong>！
+        </div>
+        <div class="box-sub">
+          <strong>⚖️ 木村資生 (Motoo Kimura, 1968) 中性理論五大原則</strong>
+          <ol class="clean-list" style="font-size:0.88rem;">
+            <li>同一蛋白質在不同譜系中演化<strong>速率大致恆定</strong>。</li>
+            <li><strong>功能越不重要，演化越快</strong>（纖維蛋白肽 &gt;&gt; 血紅素 &gt;&gt; 組蛋白）。</li>
+            <li>沉默/搖擺位點、保守胺基酸替換遠多於非保守；<strong>內含子快於外顯子</strong>。</li>
+            <li><strong>基因複製先於新功能</strong>的出現。</li>
+            <li>消除有害與隨機固定中性突變，遠多於正向選擇有利突變（非達爾文演化＝最幸運者生存；太田朋子 Tomoko Ohta 補充<strong>近中性理論</strong>）。</li>
+          </ol>
+        </div>
+      </div>
+      <div class="box-green">
+        <div class="box-green-title">⏱️ 分子鐘 (Molecular Clock) 與染色體結構演化</div>
+        <ul class="clean-list">
+          <li><strong>分子鐘實例</strong>：果蠅超氧化物歧化酶 (SOD) 27 種呈線性關係；靈長類 mtDNA 人–黑猩猩分歧 6 mya 差 12% ⇒ <strong>2% / 百萬年</strong>。</li>
+          <li><strong>非線性四大干擾</strong>：① 族群大小差異、② 突變率差異、③ 世代時間差異、④ 可容忍中性突變位點數差異。</li>
+          <li><strong>染色體演化</strong>：人類 23 對 vs 猿類 24 對 → <strong>人類第 2 號染色體為羅伯遜易位融合</strong>；紅毛猩猩第 3 號中節區大倒位；<strong>禾本科共線性群 (Synteny groups)</strong>：小麥第 7 號含 R6a-R8-R6b 重排促進生殖隔離，<strong>玉米多數共線群成雙</strong>暗示古多倍體起源！</li>
+        </ul>
+      </div>
+      <div class="box-orange">
+        <div class="box-orange-title">⚠️ 易錯陷阱</div>
+        <p><strong>中性理論並不否認天擇！</strong> 它認為表型層級的適應演化仍由天擇主導，但「分子層級（DNA/蛋白質序列）」的大部分變異是中性突變靠遺傳漂變隨機固定的。</p>
+      </div>
+    `,
+    textbookCore: "為什麼組蛋白 (Histone) 演化極慢而纖維蛋白肽 (Fibrinopeptides) 演化極快？因為組蛋白幾乎每個胺基酸都具關鍵功能，突變多有害而被淘汰；纖維蛋白肽僅在凝血時被切掉，容忍大量中性突變。",
+    extendedNote: "粒線體 DNA (mtDNA) 演變速率比核 DNA 快且無重組、拷貝數極高，因此是古 DNA 與近緣物種分子鐘的首選標記。",
+    deepAnalysis: "<strong>為什麼考這個？</strong> Orthologs vs Paralogs、木村資生五大原則推論（組蛋白 vs 纖維蛋白肽）、Exp 29A 恐鳥推論與人類第 2 號染色體融合，皆是 Ch 29 核心考點。",
+    stdAnswers: `
+      <div class="box-green">
+        <div class="box-green-title">✅ 中英文標準答案</div>
+        <p><strong>1. Orthologs vs. Paralogs：</strong>Orthologs are homologous genes in different species that diverged via speciation, whereas paralogs are homologous genes within the same species that arose via gene duplication.</p>
+        <p><strong>2. 中性理論解釋為何內含子比外顯子演化更快：</strong>Introns are subject to fewer functional constraints than exons; thus, a higher proportion of mutations in introns are neutral and become fixed by genetic drift, resulting in a faster evolutionary rate.</p>
+      </div>
+    `,
+    questions: [
+      { q: "人類 α-globin 與馬 α-globin 互為何種同源基因？人類 α-globin 與人類 β-globin 又互為何種同源基因？", ans: "人與馬的 α-globin 為 <strong>直系同源 (Orthologs)</strong>；人類 α 與 β-globin 為 <strong>旁系同源 (Paralogs)</strong>。", trap: "跨物種同功能＝Orthologs；同物種基因複製＝Paralogs。" },
+      { q: "已知靈長類 mtDNA 分子鐘約為 2% / 百萬年。若測得兩靈長類物種 mtDNA 差異為 18%，估算兩者分歧時間。", ans: "<strong>約 900 萬年前 (9 mya)</strong>。計算：18% / (2%/mya) = 9 mya。", trap: "確認題目給的是「雙分支總差異率 (2%/mya)」還是「單分支速率 (1%/mya)」。" },
+      { q: "依木村資生中性理論，將下列三者依演化速率由快到慢排序：(1) 內含子 (2) 密碼子第 3 位搖擺位點 (3) 組蛋白外顯子第 1–2 位。", ans: "<strong>(1) 內含子 ≥ (2) 搖擺位點 &gt;&gt; (3) 組蛋白外顯子第 1–2 位</strong>。功能限制越少，中性突變比例越高，演化越快。", trap: "功能越重要，演化越慢（負相關）！" },
+      { q: "在禾本科共線性 (Synteny) 研究中，為何科學家推論「玉米」具有古多倍體 (ancient polyploid) 起源？", ans: "因為與稻米等其他禾本科相比，<strong>玉米的大多數共線性群皆成雙成對出現</strong>，顯示曾發生全基因組複製。", trap: "小麥第 7 號 R6a-R8-R6b 重排則是染色體易位/倒位促進生殖隔離的證據。" },
+      { q: "Exp 29A 中，為何發現紐西蘭奇異鳥 (Kiwi) 與澳洲鴯鶓的親緣關係，竟比同在紐西蘭的滅絕恐鳥 (Moa) 更近？這暗示了什麼生物地理歷史？", ans: "暗示走禽祖先並非在紐西蘭單次演化出恐鳥與奇異鳥，而是曾發生<strong>兩次獨立的殖民事件</strong>進入紐西蘭。", trap: "地理上在一起不代表親緣最近，分子證據推翻了傳統猜測。" }
+    ]
+  }
+];
+
+/* =========================================================================
+   DATA: 32 COMPREHENSIVE MOCK EXAM QUESTIONS (PAGES 18–21, 8 PER PAGE)
+   ========================================================================= */
+const MOCK_EXAM_DATA = [
+  // Page 18 (Q1–Q8)
+  { id: "m1", sec: "27.1", page: 2, tag: "計算＋HWE", q: "某孤立島嶼 400 人中，MN 血型分布為 256 MM、128 MN、16 NN。(1) 求 M 與 N 等位基因頻率；(2) 若此族群完全處於 HWE，期望基因型人數各為何？", ans: "p(M) = (512+128)/800 = <strong>0.8</strong>，q(N) = <strong>0.2</strong>。期望值：MM = 400(0.64) = <strong>256</strong>，MN = 400(0.32) = <strong>128</strong>，NN = 400(0.04) = <strong>16</strong>，χ² = 0，完全處於 HWE。" },
+  { id: "m2", sec: "28.5", page: 13, tag: "遺傳率計算", q: "某純品系大麥在溫室中株高 V_P = 12 cm²；同一溫室中異質大麥族群株高 V_P = 30 cm²。求異質族群的 V_G 與廣義遺傳率 h²_B。若移到戶外氣候劇變處使 V_E 增至 30 cm²，h²_B 將變為多少？", ans: "溫室中 V_E = 12，故 V_G = 30 − 12 = <strong>18 cm²</strong>，h²_B = 18/30 = <strong>0.60</strong>。移至戶外後 V_P = 18 + 30 = 48，h²_B = 18/48 = <strong>0.375</strong>（證明遺傳率隨環境改變）。" },
+  { id: "m3", sec: "29.2", page: 16, tag: "UPGMA 矩陣", q: "四物種 DNA 差異百分比：A–B = 2.4%，C–A = 5.0%，C–B = 5.4%，D–(A,B,C) 平均 = 9.0%。依 UPGMA 計算 (A,B)、((A,B),C) 與最終根節點的分支深度。", ans: "(A,B) = 2.4/2 = <strong>1.2%</strong>；C 到 (A,B) 平均 = 5.2% → 深度 = <strong>2.6%</strong>；D 加入後根深度 = 9.0/2 = <strong>4.5%</strong>。" },
+  { id: "m4", sec: "27.3", page: 4, tag: "天擇平衡", q: "某基因座呈現異型合子優勢，w_AA = 0.85, w_Aa = 1.0, w_aa = 0.55。求平衡時的 p 與 q；若環境改變使 w_aa 降至 0.25，平衡點 p 會上升還是下降？", ans: "s_AA = 0.15, s_aa = 0.45 → p = 0.45/(0.15+0.45) = <strong>0.75</strong>, q = <strong>0.25</strong>。若 w_aa 降至 0.25 (s_aa = 0.75)，p = 0.75/0.90 = <strong>0.833（上升）</strong>。" },
+  { id: "m5", sec: "28.6", page: 14, tag: "育種家方程式", q: "某魚場鮭魚平均體重 4.0 kg，挑選平均 6.0 kg 的親本繁殖，子代平均為 4.7 kg。求實現遺傳率 h²_N；若下一代再從 4.7 kg 族群中挑選 6.7 kg 親本（假設 h²_N 不變），預期孫代平均體重為何？", ans: "S = 2.0, R = 0.7 → h²_N = 0.7/2.0 = <strong>0.35</strong>。下一代 S = 2.0 → R = 0.35×2.0 = 0.7 → 孫代平均 = 4.7 + 0.7 = <strong>5.4 kg</strong>。" },
+  { id: "m6", sec: "27.6", page: 7, tag: "近交計算", q: "某族群 p = 0.7, q = 0.3，近交係數 f = 0.20。求 AA、Aa、aa 三基因型頻率，並說明此近親繁殖是否改變了 p 與 q。", ans: "AA = 0.49 + 0.2(0.21) = <strong>0.532</strong>；Aa = 2(0.7)(0.3)(0.8) = <strong>0.336</strong>；aa = 0.09 + 0.042 = <strong>0.132</strong>。p 與 q 維持 0.7 與 0.3 不變。" },
+  { id: "m7", sec: "29.3", page: 17, tag: "分子演化辨析", q: "研究發現人類與小鼠的肌紅蛋白 (myoglobin) 胺基酸差異僅 15%，但人類肌紅蛋白與人類 β-血紅素差異高達 75%。這兩組分別屬於直系還是旁系同源？這說明了什麼演化時序？", ans: "人–鼠肌紅蛋白為 <strong>Orthologs</strong>；人肌紅蛋白–人 β-血紅素為 <strong>Paralogs</strong>。這證明肌紅蛋白與血紅素的<strong>基因複製事件遠早於人類與小鼠的種化分歧</strong>。" },
+  { id: "m8", sec: "27.5", page: 6, tag: "遷徙計算", q: "島嶼族群原有 150 隻 (p_R = 0.40)，大陸族群 (p_D = 0.90) 有 50 隻遷入並成功繁殖。求混合後 p_C。", ans: "m = 50/(150+50) = <strong>0.25</strong>；Δp_C = 0.25(0.90 − 0.40) = +0.125；p_C = 0.40 + 0.125 = <strong>0.525</strong>。" },
+
+  // Page 19 (Q9–Q16)
+  { id: "m9", sec: "27.4", page: 5, tag: "遺傳漂變", q: "二倍體小族群 N = 25，突變率 μ = 2×10⁻⁵。求：(1) 每代新突變數；(2) 新中性突變固定機率；(3) 平均固定世代數；(4) 若 N 增為 2500，整體中性演化取代速率 (取代數/代) 會變快、變慢還是不變？", ans: "(1) 2Nμ = <strong>0.001</strong>；(2) 1/50 = <strong>0.02</strong>；(3) 4N = <strong>100 代</strong>；(4) <strong>不變</strong>（速率 = 2Nμ × 1/(2N) = μ，與 N 無關！）。" },
+  { id: "m10", sec: "28.2", page: 10, tag: "常態分布", q: "某鳥類翼長呈常態分布，平均 20.0 cm，SD = 1.5 cm。求翼長小於 17.0 cm 的個體比例約為多少？", ans: "17.0 = 20.0 − 2(1.5)（即 −2 SD 以下）。±2 SD 佔 95.4%，單側左尾 = (100% − 95.4%)/2 = <strong>2.3%</strong>。" },
+  { id: "m11", sec: "29.1", page: 15, tag: "種化推論", q: "兩種棲息在同一片草地的蟋蟀，形態幾乎相同，但一種在春季鳴叫交配，另一種在秋季鳴叫交配。這屬於哪種生殖隔離？若將牠們在實驗室強制同時交配產出健康 F1，但 F2 全數畸形死亡，又屬於哪種隔離？", ans: "自然界為<strong>合子前—時間隔離 (Temporal isolation)</strong>；實驗室 F2 衰退為<strong>合子後—雜種崩潰 (Hybrid breakdown)</strong>。" },
+  { id: "m12", sec: "27.7", page: 8, tag: "親子鑑定", q: "在兩個獨立 STR 基因座中：母親為 (8,12) 與 (15,17)；孩子為 (10,12) 與 (15,19)。候選父甲為 (10,14) 與 (16,19)；候選父乙為 (10,12) 與 (15,18)。誰可被排除？原因為何？", ans: "<strong>候選父乙被排除</strong>。孩子必從生父繼承 10 與 19；乙缺乏 19，故排除。甲同時具備 10 與 19，無法排除。" },
+  { id: "m13", sec: "28.3", page: 11, tag: "多基因計算", q: "某作物高度由 3 個獨立加性基因控制，最矮 100 cm，最高 160 cm。若兩純品系雜交得 F1 再自交，F2 中高度為 140 cm 的個體佔多少比例？", ans: "每個大寫等位基因貢獻 (160−100)/6 = 10 cm。140 cm 需 4 個大寫等位基因，在 3 基因 F2 (1:6:15:20:15:6:1) 中佔 <strong>15/64</strong>。" },
+  { id: "m14", sec: "27.3", page: 4, tag: "天擇計算", q: "初始 p = 0.5, q = 0.5，w_AA = 1.0, w_Aa = 0.6, w_aa = 0.4。求平均適應度 w̄ 與一代選汰後的 p_A。", ans: "w̄ = 0.25(1.0)+0.5(0.6)+0.25(0.4) = <strong>0.65</strong>。p_A = (0.25×1.0 + 0.25×0.6)/0.65 = 0.40/0.65 = <strong>0.615</strong>。" },
+  { id: "m15", sec: "28.4", page: 12, tag: "QTL 判讀", q: "番茄 QTL 定位實驗中，標記 M3 與大果高度顯著相關 (P < 0.001)，同染色體上的 M9 則完全不顯著 (P = 0.62)。請解釋其遺傳學原因。", ans: "M3 與控制果重的 QTL <strong>緊密連鎖</strong>（減數分裂極少互換）；M9 與該 QTL 距離甚遠，因頻繁互換而失去統計關聯。" },
+  { id: "m16", sec: "29.3", page: 17, tag: "分子鐘陷阱", q: "為何使用分子鐘估算小鼠與大象的分歧時間時，容易產生誤差？請舉出 Brooker 教材提到的兩項干擾因素。", ans: "小鼠與大象的<strong>世代時間 (generation time)</strong> 與<strong>突變率/族群大小</strong>差異極大，破壞了線性分子鐘的恆定速率假設。" },
+
+  // Page 20 (Q17–Q24)
+  { id: "m17", sec: "27.1", page: 2, tag: "臨床帶因者", q: "某常染色體隱性遺傳病發病率為 1/10,000（假設 HWE）。若一位無家族史的正常女性與一位已知帶因者男性結婚，生下患病孩子的機率為何？", ans: "q² = 10⁻⁴ → q = 0.01, p = 0.99 → 女性為帶因者機率 2pq ≈ <strong>0.0198 (約 1/50)</strong>。兩人皆帶因且生患兒機率 = 0.0198 × (1/4) ≈ <strong>0.00495 (約 1/202)</strong>。" },
+  { id: "m18", sec: "28.5", page: 13, tag: "親屬相關", q: "某性狀同卵雙胞胎 r_obs = 0.88，異卵雙胞胎 r_obs = 0.46，祖孫 r_obs = 0.22。請分別以三組數據估算 h²_N，並說明為何同卵與異卵的比較能排除共同環境影響。", ans: "同卵：0.88/1.0 = 0.88；異卵：0.46/0.5 = 0.92；祖孫：0.22/0.25 = 0.88。同卵與異卵皆共享相似家庭環境，但同卵相關度約為異卵兩倍，證明主因為遺傳而非共同環境。" },
+  { id: "m19", sec: "27.6", page: 7, tag: "系譜 F 計算", q: "在一個系譜中，目標個體的父母為半表兄妹（僅共享 1 位共同祖母，該祖母本身近交係數 F_A = 0.125）。求目標個體的近交係數 F。", ans: "單一路徑 n = 5（父→父之親→共同祖母→母之親→母）。F = (1/2)⁵ × (1 + 0.125) = (1/32)(1.125) = <strong>0.0352 (3.52%)</strong>。" },
+  { id: "m20", sec: "29.2", page: 16, tag: "支序分析", q: "三棵候選演化樹分別需要 9 次、7 次、11 次胺基酸替換來解釋現存物種序列。依支序分析的簡約原則應選哪一棵？此原則的邏輯基礎為何？", ans: "選 <strong>7 次替換的樹</strong>。簡約原則假設演化上獨立重複發生相同突變（趨同）的機率較低，因此步驟最少的樹最可能反映真實演化史。" },
+  { id: "m21", sec: "27.3", page: 4, tag: "天擇模式", q: "某島嶼鳥類原本喙型呈常態分布，後因氣候變遷只剩下「極小種子」與「極大硬果」，中等種子絕跡。多年後該鳥族群出現極細喙與極厚喙兩大群體，中間型銳減。這屬於哪種天擇？", ans: "<strong>分裂/多樣化選汰 (Disruptive / Diversifying selection)</strong>，有利兩個極端表型、淘汰中間型。" },
+  { id: "m22", sec: "28.6", page: 14, tag: "雜種優勢", q: "兩高度近交玉米品系 AAbbCC × aaBBcc 雜交，F1 (AaBbCc) 產量大幅超越兩親本。若這是因每個大寫顯性等位基因掩蓋了對應的小寫微害隱性基因，這支持哪一假說？", ans: "<strong>顯性假說 (Dominance hypothesis, Davenport 1908)</strong>。" },
+  { id: "m23", sec: "27.2", page: 3, tag: "微演化辨析", q: "判斷是非：「若一族群發生嚴重的近親繁殖，且沒有任何天擇、漂變、遷徙或突變，10 代後該族群的等位基因頻率 p 會顯著改變。」", ans: "<strong>錯 (False)</strong>。單獨的非隨機交配只改變基因型頻率（增加同型合子、減少異型合子），絕不改變等位基因頻率 p 與 q。" },
+  { id: "m24", sec: "29.3", page: 17, tag: "染色體演化", q: "人類只有 23 對染色體，而黑猩猩、大猩猩與紅毛猩猩皆為 24 對。分子細胞遺傳學發現人類哪一條染色體是由兩條古猿端著絲粒染色體融合而成？這種重排稱為什麼？", ans: "<strong>人類第 2 號染色體</strong>；由<strong>羅伯遜易位 (Robertsonian translocation)</strong> 融合而成（保留殘餘端粒序列與失活第二著絲粒）。" },
+
+  // Page 21 (Q25–Q32)
+  { id: "m25", sec: "27.1", page: 2, tag: "ABO 計算", q: "某族群 ABO 血型等位基因頻率為 I^A = 0.30, I^B = 0.20, i = 0.50（處於 HWE）。求 B 型血與 O 型血個體的預期比例。", ans: "B 型 = q² + 2qr = (0.2)² + 2(0.2)(0.5) = 0.04 + 0.20 = <strong>0.24 (24%)</strong>；O 型 = r² = (0.5)² = <strong>0.25 (25%)</strong>。" },
+  { id: "m26", sec: "28.2", page: 10, tag: "統計辨析", q: "研究 12 對父子身高得 r = 0.45（df = 10, α=0.05 臨界值 0.576）。請問此相關是否達統計顯著？若擴大樣本至 120 對且 r 仍為 0.45，結果會如何？", ans: "N=12 時 0.45 &lt; 0.576，<strong>不顯著</strong>；N=120 時自由度大幅增加、臨界值遠小於 0.45，將達<strong>高度顯著</strong>。" },
+  { id: "m27", sec: "29.1", page: 15, tag: "鄰域種化", q: "在鄰域種化 (Parapatric speciation) 中，為何雜交帶中攜帶「染色體大段倒位異型合子」的個體會加速兩個相鄰族群的生殖隔離？", ans: "倒位異型合子在減數分裂發生互換時，會產生無著絲粒片段與雙著絲粒橋，導致配子不育、雜種適應度大幅降低，進而切斷基因流。" },
+  { id: "m28", sec: "27.7", page: 8, tag: "單向突變", q: "已知 p_0 = 0.9，單向突變率 μ = 10⁻⁵/代。經過 2,000 代後，p_2000 約為多少？這說明了什麼？", ans: "p_2000 = 0.9 × (1 − 10⁻⁵)²⁰⁰⁰ ≈ 0.9 × 0.9802 = <strong>0.882</strong>。說明單靠突變極難在短時間內大幅改變等位基因頻率。" },
+  { id: "m29", sec: "28.5", page: 13, tag: "遺傳率迷思", q: "某研究指出「A 族群智商測驗的遺傳率高達 0.75」。下列哪項推論是科學上錯誤的？(A) A 族群內個體差異多與遺傳變異有關 (B) 改善教育環境仍可能提升 A 族群平均分數 (C) A 族群與 B 族群的平均分數差異有 75% 是基因造成 (D) 若環境變異擴大，該遺傳率可能下降", ans: "<strong>(C) 錯誤！</strong> 遺傳率只適用於單一族群內部變異數比例，絕不可用來推論兩個不同族群間平均差異的成因。" },
+  { id: "m30", sec: "29.2", page: 16, tag: "三域與超群", q: "Carl Woese (1977) 利用哪一種分子標記建立了細菌、古菌、真核三域系統？請舉出該分子適合用於深層演化分析的兩大理由。", ans: "<strong>16S / 18S rRNA</strong>。理由：① 所有細胞生物皆具備；② 功能高度保守、演化極慢；③ 序列夠長提供足夠資訊位點。" },
+  { id: "m31", sec: "27.4", page: 5, tag: "漂變案例", q: "為何賓州舊秩序阿米什人的 Ellis-van Creveld 症候群頻率高達 7%，而一般美國族群卻極為罕見？這是天擇造成的嗎？", ans: "<strong>不是天擇，而是創始者效應 (Founder effect，遺傳漂變)</strong>。僅由 3 對創始夫婦繁衍，其中恰好攜帶該隱性基因，加上族群封閉內婚所致。" },
+  { id: "m32", sec: "28.1", page: 9, tag: "性狀分類", q: "將以下三項性狀正確配對至連續、計數、閾值性狀：(1) 人類第 2 型糖尿病 (2) 果蠅腹部剛毛數 (3) 玉米穗長。", ans: "(1) 糖尿病 ＝ <strong>閾值性狀 (Threshold)</strong>；(2) 果蠅剛毛數 ＝ <strong>計數性狀 (Meristic)</strong>；(3) 玉米穗長 ＝ <strong>連續性狀 (Continuous)</strong>。" }
+];
+
+/* =========================================================================
+   STATE & STORAGE MANAGEMENT
+   ========================================================================= */
+const STORAGE_KEY = "genetics_sprint_v1";
+let storageAvailable = true;
+let state = {
+  currentPage: 1,
+  reviewed: {},     // { "27.1": true }
+  bookmarked: {},   // { "27.1": true }
+  mastered: {},     // { "m1": true }
+  mockFilterUnmastered: false,
+  annotations: []   // [{ id, page, quote, note, createdAt }]
+};
+
+function initStorage() {
+  try {
+    const testKey = "__test_ls__";
+    localStorage.setItem(testKey, "1");
+    localStorage.removeItem(testKey);
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      state = Object.assign(state, parsed);
+    }
+    // Merge embedded annotations if any (from exported standalone HTML)
+    if (Array.isArray(EMBEDDED_ANNOTATIONS) && EMBEDDED_ANNOTATIONS.length > 0) {
+      const existingIds = new Set(state.annotations.map(a => a.id));
+      EMBEDDED_ANNOTATIONS.forEach(a => {
+        if (!existingIds.has(a.id)) state.annotations.push(a);
+      });
+      saveState();
+    }
+  } catch (e) {
+    storageAvailable = false;
+    document.getElementById("storage-warning").style.display = "block";
+    if (Array.isArray(EMBEDDED_ANNOTATIONS) && EMBEDDED_ANNOTATIONS.length > 0) {
+      state.annotations = [...EMBEDDED_ANNOTATIONS];
+    }
+  }
+}
+
+function saveState() {
+  if (!storageAvailable) return;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
+}
+
+/* =========================================================================
+   PAGE RENDERERS (22 INDEPENDENT PAGES)
+   ========================================================================= */
+function getPageMeta(pageNum) {
+  if (pageNum === 1) return { label: "01 首頁及複習目錄", short: "首頁目錄" };
+  if (pageNum >= 2 && pageNum <= 17) {
+    const s = SECTIONS_DATA[pageNum - 2];
+    return { label: `${s.code} ${s.titleZh}`, short: `${s.code} ${s.titleZh}`, code: s.code, priority: s.priority };
+  }
+  if (pageNum >= 18 && pageNum <= 21) {
+    const idx = pageNum - 17;
+    return { label: `04 綜合閉卷自測 (${idx}/4)`, short: `綜合自測 ${idx}/4` };
+  }
+  return { label: "05 考前最後一分鐘速記", short: "考前速記" };
+}
+
+function renderPage(pageNum) {
+  state.currentPage = Math.max(1, Math.min(22, pageNum));
+  saveState();
+
+  const container = document.getElementById("app-content");
+  if (state.currentPage === 1) {
+    container.innerHTML = renderHomePage();
+  } else if (state.currentPage >= 2 && state.currentPage <= 17) {
+    container.innerHTML = renderSectionPage(SECTIONS_DATA[state.currentPage - 2]);
+  } else if (state.currentPage >= 18 && state.currentPage <= 21) {
+    container.innerHTML = renderMockExamPage(state.currentPage);
+  } else {
+    container.innerHTML = renderCheatSheetPage();
+  }
+
+  // Update UI chrome
+  document.getElementById("page-indicator").textContent = `第 ${state.currentPage} / 22 頁 · ${getPageMeta(state.currentPage).short}`;
+  document.getElementById("btn-prev").disabled = (state.currentPage === 1);
+  document.getElementById("btn-next").disabled = (state.currentPage === 22);
+  document.getElementById("progress-fill").style.width = `${(state.currentPage / 22) * 100}%`;
+  document.getElementById("anno-count").textContent = state.annotations.length;
+
+  // Apply saved annotations to current page
+  applyAnnotationsToCurrentPage();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function renderHomePage() {
+  const revCount = Object.keys(state.reviewed).filter(k => state.reviewed[k]).length;
+  const masterCount = Object.keys(state.mastered).filter(k => state.mastered[k]).length;
+  const makeTocRow = (s) => {
+    const isRev = !!state.reviewed[s.code];
+    const isBm = !!state.bookmarked[s.code];
+    const stars = s.priority === 3 ? "★★★" : s.priority === 2 ? "★★" : "★";
+    const pCls = s.priority === 3 ? "priority-3" : s.priority === 2 ? "priority-2" : "priority-1";
+    return `
+      <div class="toc-item" onclick="goToPage(${s.page})">
+        <div>
+          <span class="meta-pill ${pCls}" style="font-size:0.74rem;padding:2px 6px;margin-right:6px;">${stars}</span>
+          <strong>${s.code} ${s.titleZh}</strong>
+          <span style="font-size:0.82rem;color:var(--text-muted);margin-left:6px;">(${s.time})</span>
+        </div>
+        <div style="font-size:0.9rem;white-space:nowrap;">
+          ${isBm ? '<span title="已收藏">⭐</span>' : ''}
+          ${isRev ? '<span style="color:#10B981;font-weight:800;">✔ 已複習</span>' : '<span style="color:#9CA3AF;">○</span>'}
+        </div>
+      </div>`;
+  };
+
+  return `
+    <div class="sec-hero">
+      <div class="sec-code">Robert J. Brooker《Genetics》Ch 27 · 28 · 29</div>
+      <div class="sec-title-zh">大學《遺傳學》2 小時考前衝刺複習手冊</div>
+      <div class="sec-title-en">Population Genetics · Complex &amp; Quantitative Traits · Evolutionary Genetics</div>
+      <div class="sec-meta">
+        <span class="meta-pill">⏱ 總衝刺時長：120 分鐘</span>
+        <span class="meta-pill">📘 小節複習進度：${revCount} / 16</span>
+        <span class="meta-pill">🧪 自測掌握進度：${masterCount} / 32</span>
+        <span class="meta-pill">📝 個人批註：${state.annotations.length} 則</span>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="hero-btn done" onclick="goToPage(2)">▶ 開始從 27.1 衝刺</button>
+        <button class="hero-btn" onclick="goToPage(18)">🧪 進入 32 題綜合自測</button>
+        <button class="hero-btn saved" onclick="goToPage(22)">⚡ 考前最後一分鐘速記</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">⏱ 2 小時黃金時間分配表</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>章節</th><th>建議時間</th><th>核心佔比與策略</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Ch 27 族群遺傳學</strong> (7 節)</td><td><strong>50 分鐘</strong></td><td>計算大宗：HWE、χ²、w̄、漂變、遷徙、近交 F</td></tr>
+              <tr><td><strong>Ch 28 複雜與數量性狀</strong> (6 節)</td><td><strong>40 分鐘</strong></td><td>統計分布、多基因、QTL、遺傳率迷思、R=h²_N·S</td></tr>
+              <tr><td><strong>Ch 29 演化遺傳學</strong> (3 節)</td><td><strong>30 分鐘</strong></td><td>生殖隔離、種化、UPGMA、中性理論、分子鐘</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🎯 優先級圖例與使用指南</div>
+        <ul class="clean-list">
+          <li><span class="meta-pill priority-3">★★★ 核心必考</span> 計算公式、經典實驗與申論主軸，務必精讀並做完折疊題。</li>
+          <li><span class="meta-pill priority-2">★★ 重要觀念</span> 選擇題與名詞解釋高頻區，掌握關鍵對比。</li>
+          <li><span class="meta-pill priority-1">★ 補充內容</span> 快速掃描分類架構即可。</li>
+          <li><strong>📝 自由批註</strong>：在任意章節正文<strong>反白選取文字</strong>，即可點擊「✎ 寫批註」或按右鍵新增紫色底線筆記，並支援匯出成獨立離線 HTML！</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📑 完整 22 頁可點擊目錄</div>
+      <div class="grid-3">
+        <div>
+          <h4 style="color:var(--primary);margin-bottom:8px;">Ch 27 族群遺傳學 (Page 2–8)</h4>
+          ${SECTIONS_DATA.slice(0, 7).map(makeTocRow).join("")}
+        </div>
+        <div>
+          <h4 style="color:var(--primary);margin-bottom:8px;">Ch 28 複雜與數量性狀 (Page 9–14)</h4>
+          ${SECTIONS_DATA.slice(7, 13).map(makeTocRow).join("")}
+        </div>
+        <div>
+          <h4 style="color:var(--primary);margin-bottom:8px;">Ch 29 演化遺傳學 (Page 15–17)</h4>
+          ${SECTIONS_DATA.slice(13, 16).map(makeTocRow).join("")}
+          <h4 style="color:var(--primary);margin:14px 0 8px 0;">考前衝刺模組 (Page 18–22)</h4>
+          <div class="toc-item" onclick="goToPage(18)"><strong>🧪 綜合閉卷自測 (Page 18–21)</strong><span>32 題 →</span></div>
+          <div class="toc-item" onclick="goToPage(22)"><strong>⚡ 考前最後一分鐘速記 (Page 22)</strong><span>總表 →</span></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSectionPage(s) {
+  const isRev = !!state.reviewed[s.code];
+  const isBm = !!state.bookmarked[s.code];
+  const stars = s.priority === 3 ? "★★★ 核心必考" : s.priority === 2 ? "★★ 重要觀念" : "★ 補充內容";
+  const pCls = s.priority === 3 ? "priority-3" : s.priority === 2 ? "priority-2" : "priority-1";
+
+  const qHtml = s.questions.map((item, idx) => `
+    <div class="q-card" id="sq-${s.code}-${idx}">
+      <div class="q-head" onclick="this.parentElement.classList.toggle('open')">
+        <div><span class="q-num">Q${idx + 1}</span><span>${item.q}</span></div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="box-green" style="margin-top:0;">
+          <div class="box-green-title">✅ 完整解答與推導</div>
+          <div>${item.ans}</div>
+        </div>
+        <div class="box-orange" style="margin-bottom:0;">
+          <div class="box-orange-title">⚠️ 誘答陷阱提醒</div>
+          <div>${item.trap}</div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  return `
+    <!-- 1. 基礎資訊卡片 -->
+    <div class="sec-hero">
+      <div class="sec-hero-top">
+        <div>
+          <span class="sec-code">${s.chapter} · Section ${s.code}</span>
+          <div class="sec-title-zh">${s.code} ${s.titleZh}</div>
+          <div class="sec-title-en">${s.titleEn}</div>
+        </div>
+        <div class="hero-actions">
+          <button class="hero-btn ${isRev ? 'done' : ''}" onclick="toggleReviewed('${s.code}')">${isRev ? '✔ 已標記複習' : '○ 標記已複習'}</button>
+          <button class="hero-btn ${isBm ? 'saved' : ''}" onclick="toggleBookmarked('${s.code}')">${isBm ? '⭐ 已收藏本節' : '☆ 收藏本節'}</button>
+        </div>
+      </div>
+      <div class="sec-meta">
+        <span class="meta-pill ${pCls}">${stars}</span>
+        <span class="meta-pill">📌 類型：${s.type}</span>
+        <span class="meta-pill">📖 教材：${s.ref}</span>
+        <span class="meta-pill">⏱ 建議時長：${s.time}</span>
+      </div>
+    </div>
+
+    <!-- 2. 主旨關鍵詞 Keywords -->
+    <div class="card">
+      <div class="card-title">🏷️ 主旨關鍵詞與核心定義 (Keywords)</div>
+      <div class="kw-list">${s.keywords.map(k => `<span class="kw-tag">${k}</span>`).join("")}</div>
+      <div class="core-zh">💡 中文核心：${s.coreZh}</div>
+      <div class="core-en">🎓 Exam-Ready English: ${s.coreEn}</div>
+    </div>
+
+    <!-- 3. 一句話記憶與邏輯推導鏈 -->
+    <div class="card">
+      <div class="card-title">🔗 一句話記憶與邏輯推導鏈</div>
+      <div class="logic-chain">${s.logicChain}</div>
+    </div>
+
+    <!-- 4. 詳細內容梳理 -->
+    <div class="card">
+      <div class="card-title">📚 詳細內容梳理與公式演練</div>
+      ${s.detailHtml}
+    </div>
+
+    <!-- 5. 教材重點精讀 vs 延伸補充 -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">📖 教材重點精讀 (Brooker Core)</div>
+        <p>${s.textbookCore}</p>
+      </div>
+      <div class="card">
+        <div class="card-title">🚀 延伸補充與進階連結</div>
+        <p>${s.extendedNote}</p>
+      </div>
+    </div>
+
+    <!-- 6. 深度解析 -->
+    <div class="card">
+      <div class="card-title">🧠 深度解析：為什麼考這個？</div>
+      <p>${s.deepAnalysis}</p>
+    </div>
+
+    <!-- 7. 中英文標準答案 -->
+    <div class="card">
+      <div class="card-title">✍️ 中英文標準答案模組</div>
+      ${s.stdAnswers}
+    </div>
+
+    <!-- 8. 分小節「可能怎麼考」模擬題 -->
+    <div class="card">
+      <div class="card-title">🎯 本節「可能怎麼考」高難度模擬題（點擊展開答案）</div>
+      ${qHtml}
+    </div>
+  `;
+}
+
+function renderMockExamPage(pageNum) {
+  const part = pageNum - 17; // 1..4
+  const start = (part - 1) * 8;
+  const slice = MOCK_EXAM_DATA.slice(start, start + 8);
+  const totalMastered = Object.keys(state.mastered).filter(k => state.mastered[k]).length;
+  const filtered = state.mockFilterUnmastered ? slice.filter(q => !state.mastered[q.id]) : slice;
+
+  const listHtml = filtered.length === 0
+    ? `<div class="box-green">🎉 本頁所有題目皆已標記「已掌握」！可取消篩選或前往下一頁。</div>`
+    : filtered.map((item, i) => {
+        const isM = !!state.mastered[item.id];
+        const globalNum = start + slice.indexOf(item) + 1;
+        return `
+          <div class="q-card ${isM ? 'mastered' : ''}">
+            <div class="q-head" onclick="this.parentElement.classList.toggle('open')">
+              <div>
+                <span class="q-num">第 ${globalNum} 題</span>
+                <span class="q-tag">${item.tag}</span>
+                <span class="q-tag" style="background:#FEF3C7;color:#92400E;">模擬預測練習</span>
+                <span>${item.q}</span>
+              </div>
+              <span class="q-chevron">▼</span>
+            </div>
+            <div class="q-body">
+              <div class="box-green" style="margin-top:0;">
+                <div class="box-green-title">✅ 標準解答與推導</div>
+                <div>${item.ans}</div>
+              </div>
+              <div class="q-actions">
+                <button class="btn-primary" onclick="toggleMastered('${item.id}')">${isM ? '✔ 已掌握（點擊取消）' : '○ 標記為已掌握'}</button>
+                <button class="btn-ghost" onclick="goToPage(${item.page})">↩ 跳回 Section ${item.sec} 複習</button>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+
+  return `
+    <div class="sec-hero">
+      <div class="sec-code">04 綜合閉卷自測 · 第 ${part} / 4 頁（共 32 題，打亂 Ch 27–29）</div>
+      <div class="sec-title-zh">模擬預測練習：多步驟計算、實驗判讀與觀念辨析</div>
+      <div class="sec-meta">
+        <span class="meta-pill">📊 總掌握進度：${totalMastered} / 32 題 (${Math.round(totalMastered/32*100)}%)</span>
+        <span class="meta-pill">📌 本頁題號：Q${start+1} – Q${start+8}</span>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="hero-btn ${state.mockFilterUnmastered ? 'saved' : ''}" onclick="toggleMockFilter()">
+          ${state.mockFilterUnmastered ? '🔎 目前：只看未掌握題目（點擊顯示全部）' : '🔎 篩選：只看未掌握／錯題'}
+        </button>
+        <button class="hero-btn" onclick="goToPage(18)">Part 1</button>
+        <button class="hero-btn" onclick="goToPage(19)">Part 2</button>
+        <button class="hero-btn" onclick="goToPage(20)">Part 3</button>
+        <button class="hero-btn" onclick="goToPage(21)">Part 4</button>
+      </div>
+    </div>
+    <div class="card">
+      ${listHtml}
+    </div>
+  `;
+}
+
+function renderCheatSheetPage() {
+  return `
+    <div class="sec-hero">
+      <div class="sec-code">05 考前最後一分鐘速記｜Page 22</div>
+      <div class="sec-title-zh">遺傳學 Ch 27–29 終極公式、對比與陷阱總表</div>
+      <div class="sec-title-en">Last-Minute Exam Cheat Sheet: Formulas · Comparisons · Classic Cases · Top 10 Traps</div>
+    </div>
+
+    <!-- 1. 必背公式總整理 -->
+    <div class="card">
+      <div class="card-title">1️⃣ 必背公式總整理表（18 條核心公式）</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>章節</th><th>公式名稱</th><th>數學式</th><th>使用條件與關鍵提醒</th></tr></thead>
+          <tbody>
+            <tr><td>27.1</td><td>哈溫平衡 (雙/三等位)</td><td class="math">p + q = 1 ； p² + 2pq + q² = 1 ； (p+q+r)² = 1</td><td>五大前提；先從隱性 q² 開根號求 q</td></tr>
+            <tr><td>27.1</td><td>卡方檢定</td><td class="math">χ² = Σ(O−E)²/E</td><td>雙等位 HWE 檢定 <strong>df = 1</strong></td></tr>
+            <tr><td>27.3</td><td>平均適應度</td><td class="math"><span class="overline">w</span> = p²w<sub>AA</sub> + 2pqw<sub>Aa</sub> + q²w<sub>aa</sub></td><td>最高適應度個體設為 w = 1.0</td></tr>
+            <tr><td>27.3</td><td>選汰後頻率</td><td class="math">p<sub>A</sub> = (p²w<sub>AA</sub> + pqw<sub>Aa</sub>) / <span class="overline">w</span></td><td>分子異型合子項是 pq（非 2pq）</td></tr>
+            <tr><td>27.3</td><td>異型合子優勢平衡</td><td class="math">p = s<sub>aa</sub> / (s<sub>AA</sub> + s<sub>aa</sub>) ； s = 1 − w</td><td>分子是對方的選汰係數</td></tr>
+            <tr><td>27.4</td><td>漂變新突變與固定</td><td class="math">新突變 = 2Nμ ； P<sub>fix</sub> = 1/(2N) ； <span class="overline">t</span> = 4N</td><td>二倍體用 2N；演化速率 = μ 與 N 無關</td></tr>
+            <tr><td>27.5</td><td>單向遷徙</td><td class="math">m = N<sub>D</sub>/(N<sub>D</sub>+N<sub>R</sub>) ； Δp<sub>C</sub> = m(p<sub>D</sub>−p<sub>R</sub>)</td><td>分母為混合後總數</td></tr>
+            <tr><td>27.6</td><td>系譜近交係數</td><td class="math">F = Σ(1/2)<sup>n</sup>(1 + F<sub>A</sub>)</td><td>n 含雙親與共同祖先，<strong>不含目標個體</strong></td></tr>
+            <tr><td>27.6</td><td>族群近交基因型</td><td class="math">AA = p²+fpq ； Aa = 2pq(1−f) ； aa = q²+fpq</td><td>f &gt; 0 近交，f &lt; 0 遠交</td></tr>
+            <tr><td>27.7</td><td>單向突變多代</td><td class="math">Δq = μp ； (1 − μ)<sup>t</sup> = p<sub>t</sub> / p<sub>0</sub></td><td>速率極慢</td></tr>
+            <tr><td>28.2</td><td>變異數與標準差</td><td class="math">V<sub>X</sub> = Σ(X<sub>i</sub>−<span class="overline">X</span>)²/(N−1) ； SD = √V<sub>X</sub></td><td>±1/2/3 SD = 68.3% / 95.4% / 99.7%</td></tr>
+            <tr><td>28.2</td><td>共變異數與相關係數</td><td class="math">r = CoV<sub>(X,Y)</sub> / (SD<sub>X</sub>·SD<sub>Y</sub>)</td><td>範圍 −1~+1，檢定 <strong>df = N − 2</strong></td></tr>
+            <tr><td>28.3</td><td>多基因表型等級</td><td class="math">等級數 = 2n + 1 ； 極端比例 = (1/4)<sup>n</sup></td><td>n 為獨立加性基因數</td></tr>
+            <tr><td>28.5</td><td>廣義與狹義遺傳率</td><td class="math">h²<sub>B</sub> = V<sub>G</sub>/V<sub>P</sub> ； h²<sub>N</sub> = V<sub>A</sub>/V<sub>P</sub></td><td>V<sub>G</sub> = V<sub>A</sub>+V<sub>D</sub>+V<sub>I</sub>；純品系 V<sub>G</sub>=0</td></tr>
+            <tr><td>28.5</td><td>親屬相關遺傳率</td><td class="math">h²<sub>N</sub> = r<sub>obs</sub> / r<sub>exp</sub></td><td>同卵 1.0；親代/全同胞/異卵 0.5；半同胞/祖孫 0.25</td></tr>
+            <tr><td>28.6</td><td>育種家方程式</td><td class="math">R = h²<sub>N</sub>·S ； h²<sub>N</sub> = (<span class="overline">X</span><sub>o</sub>−<span class="overline">X</span>)/(<span class="overline">X</span><sub>p</sub>−<span class="overline">X</span>)</td><td>算出 R 後要加回 <span class="overline">X</span> 得子代平均</td></tr>
+            <tr><td>29.2</td><td>UPGMA 節點深度</td><td class="math">深度 = 平均距離 / 2</td><td>假設線性分子鐘</td></tr>
+            <tr><td>29.3</td><td>靈長類 mtDNA 分子鐘</td><td class="math">分歧時間 = 差異% / (2% / 百萬年)</td><td>人–黑猩猩 6 mya 差 12%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2. 易混淆概念對比表 -->
+    <div class="card">
+      <div class="card-title">2️⃣ 七大易混淆概念速查對比</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>對比組</th><th>關鍵差異速記</th></tr></thead>
+          <tbody>
+            <tr><td><strong>廣義 h²_B vs 狹義 h²_N</strong></td><td>h²_B 含全部 V_G (V_A+V_D+V_I)；h²_N 只含加性 V_A，決定育種成效。</td></tr>
+            <tr><td><strong>四大天擇模式</strong></td><td>定向(移向一端)、平衡(維持多態)、分裂(兩端有利)、穩定(淘汰兩端減多樣性)。</td></tr>
+            <tr><td><strong>瓶頸 vs 創始者效應</strong></td><td>瓶頸＝原地災難驟減(獵豹)；創始者＝少數遷徙建新族群(阿米什人)。</td></tr>
+            <tr><td><strong>異域 / 鄰域 / 同域種化</strong></td><td>異域(地理隔絕)、鄰域(部分重疊+低適應雜交帶)、同域(同區多倍體或寄主時間隔離)。</td></tr>
+            <tr><td><strong>G×E 交互作用 vs G↔E 關聯</strong></td><td>G×E＝不同基因型對同環境反應不同；G↔E＝特定基因型非隨機配特定環境。</td></tr>
+            <tr><td><strong>Orthologs vs Paralogs</strong></td><td>Orthologs＝不同物種因種化分開；Paralogs＝同物種因基因複製產生。</td></tr>
+            <tr><td><strong>Cladistics vs Phenetics</strong></td><td>Cladistics 看共有衍徵＋簡約原則；Phenetics (UPGMA) 看整體距離＋假設分子鐘。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. 經典實驗與物種速配表 -->
+    <div class="card">
+      <div class="card-title">3️⃣ 20 大經典實驗與物種案例速配表</div>
+      <div class="grid-2">
+        <ul class="clean-list">
+          <li><strong>Daphne Major 中地雀 (Exp 27A)</strong>：1977 乾旱定向選汰，1978 子代喙深增至 9.8 mm。</li>
+          <li><strong>埃及斑蚊 (<em>Aedes aegypti</em>)</strong>：DDT 抗藥性 7 代近 100%（定向選汰）。</li>
+          <li><strong>鐮刀型紅血球 (Hb<sup>A</sup>Hb<sup>S</sup>)</strong>：瘧疾區存活率高 10–15%（異型合子優勢）。</li>
+          <li><strong>接骨木花蘭花</strong>：無花蜜，熊蜂偏好罕見花色（負頻率依賴選汰）。</li>
+          <li><strong>陸地蝸牛 (<em>Cepaea nemoralis</em>)</strong>：不同微棲地不同殼色（分裂選汰）。</li>
+          <li><strong>哥得蘭島白領姬鶲</strong>：窩卵數維持中間值（穩定選汰）。</li>
+          <li><strong>非洲獵豹</strong>：1 萬年前嚴重瓶頸效應。</li>
+          <li><strong>賓州舊秩序阿米什人</strong>：3 對夫婦創始者效應，Ellis-van Creveld 症候群 7%。</li>
+          <li><strong>佛羅里達美洲獅</strong>：近交衰退，引入德州美洲獅遠交拯救。</li>
+          <li><strong>Nilsson-Ehle 麵包小麥</strong>：2 基因加性遺傳，F2 呈 1:4:6:4:1。</li>
+        </ul>
+        <ul class="clean-list">
+          <li><strong>Paterson (1988) 番茄</strong>：237 株、70 RFLP → 定位果重/固形物/pH QTL。</li>
+          <li><strong>Sarah Holt (1961, Exp 28A) 指紋</strong>：同卵 0.95 vs 異卵 0.49 → h²_N = 0.97。</li>
+          <li><strong>伊利諾玉米含油量</strong>：80 代雙向人工選育（&gt;18% vs &lt;1%）。</li>
+          <li><strong>水稻 vs 玉米雜種優勢</strong>：水稻支持顯性假說；玉米支持超顯性假說。</li>
+          <li><strong>大峽谷南北緣羚羊松鼠</strong>：異域種化。</li>
+          <li><strong>異源四倍體鼬瓣花 (<em>Galeopsis</em>)</strong>：植物多倍體同域種化。</li>
+          <li><strong>北美蘋果實蠅</strong>：轉寄主蘋果樹造成時間隔離（動物同域種化）。</li>
+          <li><strong>紐西蘭恐鳥與奇異鳥 (Exp 29A)</strong>：古 DNA 12S rRNA 證明走禽兩次殖民。</li>
+          <li><strong>果蠅 SOD (27 種)</strong>：線性分子鐘經典證據。</li>
+          <li><strong>禾本科共線性群</strong>：小麥重排促生殖隔離；玉米成雙暗示古多倍體。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4. 十大考場陷阱 -->
+    <div class="card">
+      <div class="card-title">4️⃣ 十大考場必防計算與觀念陷阱清單</div>
+      <div class="box-orange" style="margin:0;">
+        <ol class="clean-list">
+          <li><strong>HWE 算帶因者忘記開根號</strong>：q² = 1/2500 → q = 0.02，不是 0.0004！</li>
+          <li><strong>HWE 卡方檢定自由度</strong>：3 種基因型是 <strong>df = 1</strong>，不是 2！</li>
+          <li><strong>非隨機交配不改變 p 與 q</strong>：只改變基因型頻率！</li>
+          <li><strong>天擇公式分子</strong>：p<sub>A</sub> = (p²w<sub>AA</sub> + <strong>pq</strong>w<sub>Aa</sub>)/w̄，異型合子別乘 2！</li>
+          <li><strong>遷徙率 m 分母</strong>：是混合後總數 (N<sub>D</sub> + N<sub>R</sub>)，不是 N<sub>R</sub>！</li>
+          <li><strong>近交路徑 n</strong>：嚴格<strong>不含目標個體本身</strong>，雙共同祖先要算兩條！</li>
+          <li><strong>相關係數 r 檢定</strong>：自由度為 <strong>df = N − 2</strong>；且相關 ≠ 因果！</li>
+          <li><strong>純品系遺傳率</strong>：V<sub>G</sub> = 0 ⇒ <strong>h² = 0</strong>，不是 1！</li>
+          <li><strong>育種家方程式</strong>：算出 R 後必加回原族群平均 <span class="math"><span class="overline">X</span></span> 才是子代平均！</li>
+          <li><strong>UPGMA 節點深度</strong>：平均距離務必<strong>除以 2</strong>！</li>
+        </ol>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   NAVIGATION & PROGRESS ACTIONS
+   ========================================================================= */
+function goToPage(n) { renderPage(n); closeTocDrawer(); closeSearchModal(); }
+function prevPage() { if (state.currentPage > 1) renderPage(state.currentPage - 1); }
+function nextPage() { if (state.currentPage < 22) renderPage(state.currentPage + 1); }
+
+function toggleReviewed(code) {
+  state.reviewed[code] = !state.reviewed[code];
+  saveState();
+  renderPage(state.currentPage);
+  showToast(state.reviewed[code] ? `✔ 已標記 ${code} 為複習完成` : `已取消 ${code} 複習標記`);
+}
+
+function toggleBookmarked(code) {
+  state.bookmarked[code] = !state.bookmarked[code];
+  saveState();
+  renderPage(state.currentPage);
+  showToast(state.bookmarked[code] ? `⭐ 已收藏 ${code}` : `已取消收藏 ${code}`);
+}
+
+function toggleMastered(id) {
+  state.mastered[id] = !state.mastered[id];
+  saveState();
+  renderPage(state.currentPage);
+}
+
+function toggleMockFilter() {
+  state.mockFilterUnmastered = !state.mockFilterUnmastered;
+  saveState();
+  renderPage(state.currentPage);
+}
+
+let allExpanded = false;
+function toggleAllAnswers() {
+  const cards = document.querySelectorAll("#app-content .q-card");
+  if (cards.length === 0) { showToast("本頁沒有折疊題目"); return; }
+  allExpanded = !allExpanded;
+  cards.forEach(c => c.classList.toggle("open", allExpanded));
+  showToast(allExpanded ? "已展開本頁全部答案" : "已收起本頁全部答案");
+}
+
+/* =========================================================================
+   TOC DRAWER & FULL-TEXT SEARCH
+   ========================================================================= */
+function openTocDrawer() {
+  const body = document.getElementById("toc-drawer-body");
+  let html = "";
+  for (let p = 1; p <= 22; p++) {
+    const meta = getPageMeta(p);
+    const isCur = p === state.currentPage;
+    const rev = meta.code && state.reviewed[meta.code] ? "✔" : "";
+    const bm = meta.code && state.bookmarked[meta.code] ? "⭐" : "";
+    html += `<div class="toc-item ${isCur ? 'current' : ''}" onclick="goToPage(${p})">
+      <span><small style="color:var(--text-muted);margin-right:6px;">P.${p}</small>${meta.label}</span>
+      <span>${bm} ${rev}</span>
+    </div>`;
+  }
+  body.innerHTML = html;
+  document.getElementById("toc-drawer-overlay").classList.add("open");
+}
+function closeTocDrawer() { document.getElementById("toc-drawer-overlay").classList.remove("open"); }
+
+function openSearchModal() {
+  document.getElementById("search-modal-overlay").classList.add("open");
+  setTimeout(() => document.getElementById("search-input").focus(), 50);
+}
+function closeSearchModal() { document.getElementById("search-modal-overlay").classList.remove("open"); }
+
+function runSearch() {
+  const q = document.getElementById("search-input").value.trim().toLowerCase();
+  const resEl = document.getElementById("search-results");
+  if (!q) { resEl.innerHTML = `<p style="color:var(--text-muted);font-size:0.88rem;">輸入關鍵字即可即時搜尋全 22 頁內容。</p>`; return; }
+  const hits = [];
+  SECTIONS_DATA.forEach(s => {
+    const hay = `${s.code} ${s.titleZh} ${s.titleEn} ${s.keywords.join(" ")} ${s.coreZh} ${s.coreEn} ${s.detailHtml} ${s.textbookCore} ${s.deepAnalysis}`.replace(/<[^>]+>/g, " ");
+    const idx = hay.toLowerCase().indexOf(q);
+    if (idx !== -1) {
+      const snip = hay.slice(Math.max(0, idx - 24), idx + 64);
+      hits.push({ page: s.page, title: `${s.code} ${s.titleZh}`, snip });
+    }
+  });
+  MOCK_EXAM_DATA.forEach((m, i) => {
+    const hay = `${m.q} ${m.ans} ${m.tag}`.replace(/<[^>]+>/g, " ");
+    if (hay.toLowerCase().includes(q)) {
+      hits.push({ page: 18 + Math.floor(i / 8), title: `綜合自測 Q${i + 1} (${m.sec})`, snip: hay.slice(0, 85) });
+    }
+  });
+  if (hits.length === 0) {
+    resEl.innerHTML = `<p style="color:var(--text-muted);">找不到符合「${q}」的內容。</p>`;
+    return;
+  }
+  resEl.innerHTML = hits.slice(0, 15).map(h => `
+    <div class="toc-item" style="flex-direction:column;align-items:flex-start;" onclick="goToPage(${h.page})">
+      <div style="font-weight:700;color:var(--primary);">P.${h.page} · ${h.title}</div>
+      <div style="font-size:0.82rem;color:var(--text-muted);">...${h.snip}...</div>
+    </div>
+  `).join("");
+}
+
+/* =========================================================================
+   FREE-TEXT ANNOTATION SYSTEM (CROSS-PARAGRAPH SAFE + STANDALONE EXPORT)
+   ========================================================================= */
+let pendingSelectionQuote = "";
+let editingAnnoId = null;
+let ctxTargetAnnoId = null;
+
+function getSelectedTextInMain() {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed) return "";
+  const main = document.getElementById("app-content");
+  if (!main.contains(sel.anchorNode) || !main.contains(sel.focusNode)) return "";
+  return sel.toString().trim();
+}
+
+document.addEventListener("mouseup", (e) => {
+  if (e.target.closest("#sel-float-btn") || e.target.closest("#anno-modal-overlay") || e.target.closest("#custom-ctx-menu")) return;
+  const txt = getSelectedTextInMain();
+  const btn = document.getElementById("sel-float-btn");
+  if (txt.length >= 2) {
+    pendingSelectionQuote = txt;
+    const range = window.getSelection().getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+    btn.style.left = Math.min(window.innerWidth - 110, Math.max(10, rect.right - 40)) + "px";
+    btn.style.top = Math.max(60, rect.top - 38) + "px";
+    btn.style.display = "block";
+  } else {
+    btn.style.display = "none";
+  }
+});
+
+document.getElementById("sel-float-btn").addEventListener("click", () => {
+  document.getElementById("sel-float-btn").style.display = "none";
+  openAnnoModal(null, pendingSelectionQuote);
+});
+
+// Right-click context menu for selected text OR existing purple annotation
+document.addEventListener("contextmenu", (e) => {
+  const annoSpan = e.target.closest(".user-anno");
+  const selTxt = getSelectedTextInMain();
+  const menu = document.getElementById("custom-ctx-menu");
+  if (annoSpan) {
+    e.preventDefault();
+    ctxTargetAnnoId = annoSpan.dataset.annoId;
+    document.getElementById("ctx-add-anno").style.display = "none";
+    document.getElementById("ctx-edit-anno").style.display = "block";
+    document.getElementById("ctx-del-anno").style.display = "block";
+    menu.style.left = Math.min(window.innerWidth - 165, e.clientX) + "px";
+    menu.style.top = Math.min(window.innerHeight - 100, e.clientY) + "px";
+    menu.style.display = "block";
+  } else if (selTxt.length >= 2) {
+    e.preventDefault();
+    pendingSelectionQuote = selTxt;
+    ctxTargetAnnoId = null;
+    document.getElementById("ctx-add-anno").style.display = "block";
+    document.getElementById("ctx-edit-anno").style.display = "none";
+    document.getElementById("ctx-del-anno").style.display = "none";
+    menu.style.left = Math.min(window.innerWidth - 165, e.clientX) + "px";
+    menu.style.top = Math.min(window.innerHeight - 60, e.clientY) + "px";
+    menu.style.display = "block";
+  } else {
+    menu.style.display = "none";
+  }
+});
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#custom-ctx-menu")) document.getElementById("custom-ctx-menu").style.display = "none";
+  const annoSpan = e.target.closest(".user-anno");
+  if (annoSpan && !getSelectedTextInMain()) {
+    openAnnoModal(annoSpan.dataset.annoId);
+  }
+});
+
+document.getElementById("ctx-add-anno").addEventListener("click", () => {
+  document.getElementById("custom-ctx-menu").style.display = "none";
+  openAnnoModal(null, pendingSelectionQuote);
+});
+document.getElementById("ctx-edit-anno").addEventListener("click", () => {
+  document.getElementById("custom-ctx-menu").style.display = "none";
+  if (ctxTargetAnnoId) openAnnoModal(ctxTargetAnnoId);
+});
+document.getElementById("ctx-del-anno").addEventListener("click", () => {
+  document.getElementById("custom-ctx-menu").style.display = "none";
+  if (ctxTargetAnnoId) deleteAnnoById(ctxTargetAnnoId);
+});
+
+// Hover tooltip on purple underline
+document.addEventListener("mouseover", (e) => {
+  const span = e.target.closest(".user-anno");
+  const tip = document.getElementById("anno-tooltip");
+  if (span) {
+    const a = state.annotations.find(x => x.id === span.dataset.annoId);
+    if (a) {
+      tip.textContent = "📝 " + a.note;
+      const r = span.getBoundingClientRect();
+      tip.style.left = Math.min(window.innerWidth - 310, Math.max(10, r.left)) + "px";
+      tip.style.top = Math.max(60, r.top - 42) + "px";
+      tip.style.display = "block";
+    }
+  } else {
+    tip.style.display = "none";
+  }
+});
+
+function openAnnoModal(annoId, quoteText = "") {
+  editingAnnoId = annoId;
+  const titleEl = document.getElementById("anno-modal-title");
+  const quoteEl = document.getElementById("anno-quote-preview");
+  const ta = document.getElementById("anno-textarea");
+  const delBtn = document.getElementById("btn-anno-delete");
+
+  if (annoId) {
+    const a = state.annotations.find(x => x.id === annoId);
+    if (!a) return;
+    titleEl.textContent = "✏️ 編輯文字批註";
+    quoteEl.textContent = a.quote;
+    ta.value = a.note;
+    delBtn.style.display = "inline-block";
+  } else {
+    titleEl.textContent = "✎ 新增文字批註";
+    quoteEl.textContent = quoteText;
+    ta.value = "";
+    delBtn.style.display = "none";
+  }
+  document.getElementById("anno-modal-overlay").classList.add("open");
+  setTimeout(() => ta.focus(), 50);
+}
+
+function closeAnnoModal() {
+  document.getElementById("anno-modal-overlay").classList.remove("open");
+  editingAnnoId = null;
+}
+
+function saveAnnoModal() {
+  const note = document.getElementById("anno-textarea").value.trim();
+  if (!note) { showToast("請輸入批註內容"); return; }
+
+  if (editingAnnoId) {
+    const a = state.annotations.find(x => x.id === editingAnnoId);
+    if (a) a.note = note;
+    showToast("✔ 批註已更新");
+  } else {
+    const quote = document.getElementById("anno-quote-preview").textContent.trim();
+    state.annotations.push({
+      id: "a_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      page: state.currentPage,
+      quote,
+      note,
+      createdAt: new Date().toLocaleString("zh-TW")
+    });
+    showToast("✔ 已新增紫色底線批註");
+  }
+  saveState();
+  closeAnnoModal();
+  renderPage(state.currentPage);
+}
+
+function deleteEditingAnno() {
+  if (editingAnnoId) {
+    deleteAnnoById(editingAnnoId);
+    closeAnnoModal();
+  }
+}
+
+function deleteAnnoById(id) {
+  state.annotations = state.annotations.filter(a => a.id !== id);
+  saveState();
+  renderPage(state.currentPage);
+  if (document.getElementById("anno-drawer-overlay").classList.contains("open")) renderAnnoDrawer();
+  showToast("🗑️ 已刪除批註");
+}
+
+// Safely highlight text nodes matching quote (supports cross-node/cross-paragraph quotes)
+function applyAnnotationsToCurrentPage() {
+  const pageAnnos = state.annotations.filter(a => a.page === state.currentPage);
+  if (pageAnnos.length === 0) return;
+  const root = document.getElementById("app-content");
+
+  pageAnnos.forEach(anno => {
+    const cleanQuote = anno.quote.replace(/\s+/g, " ").trim();
+    if (!cleanQuote) return;
+    // Collect all text nodes
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    let fullText = "";
+    let n;
+    while ((n = walker.nextNode())) {
+      if (n.parentElement && n.parentElement.closest("script,style,button")) continue;
+      const start = fullText.length;
+      fullText += n.nodeValue;
+      nodes.push({ node: n, start, end: fullText.length });
+    }
+    // Find match (exact or whitespace-normalized)
+    let matchIdx = fullText.indexOf(anno.quote);
+    let matchLen = anno.quote.length;
+    if (matchIdx === -1) {
+      // Fallback: try first 18 chars
+      const shortQ = anno.quote.slice(0, Math.min(18, anno.quote.length));
+      matchIdx = fullText.indexOf(shortQ);
+      matchLen = shortQ.length;
+    }
+    if (matchIdx === -1) return;
+    const matchEnd = matchIdx + matchLen;
+
+    // Wrap intersecting text node slices in reverse order so offsets stay valid
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const item = nodes[i];
+      if (item.end <= matchIdx || item.start >= matchEnd) continue;
+      const sliceStart = Math.max(0, matchIdx - item.start);
+      const sliceEnd = Math.min(item.node.nodeValue.length, matchEnd - item.start);
+      if (sliceStart >= sliceEnd) continue;
+
+      const textNode = item.node;
+      const before = textNode.nodeValue.slice(0, sliceStart);
+      const mid = textNode.nodeValue.slice(sliceStart, sliceEnd);
+      const after = textNode.nodeValue.slice(sliceEnd);
+
+      const frag = document.createDocumentFragment();
+      if (before) frag.appendChild(document.createTextNode(before));
+      const span = document.createElement("span");
+      span.className = "user-anno";
+      span.dataset.annoId = anno.id;
+      span.textContent = mid;
+      frag.appendChild(span);
+      if (after) frag.appendChild(document.createTextNode(after));
+      textNode.parentNode.replaceChild(frag, textNode);
+    }
+  });
+}
+
+function openAnnoDrawer() {
+  renderAnnoDrawer();
+  document.getElementById("anno-drawer-overlay").classList.add("open");
+}
+function closeAnnoDrawer() { document.getElementById("anno-drawer-overlay").classList.remove("open"); }
+
+function renderAnnoDrawer() {
+  const body = document.getElementById("anno-drawer-body");
+  if (state.annotations.length === 0) {
+    body.innerHTML = `<div class="box-sub">尚無任何批註。<br><small style="color:var(--text-muted);">在任意章節正文反白選取文字，即可點擊「✎ 寫批註」或按右鍵新增筆記。</small></div>`;
+    return;
+  }
+  body.innerHTML = state.annotations.map(a => `
+    <div class="card" style="padding:12px 14px;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span class="kw-tag" style="font-size:0.76rem;">P.${a.page} · ${getPageMeta(a.page).short}</span>
+        <button class="btn-ghost" style="padding:3px 8px;font-size:0.78rem;color:#DC2626;" onclick="deleteAnnoById('${a.id}')">刪除</button>
+      </div>
+      <div style="font-size:0.82rem;color:var(--text-muted);border-left:3px solid var(--purple-anno);padding-left:8px;margin-bottom:6px;">
+        「${a.quote.slice(0, 70)}${a.quote.length > 70 ? '...' : ''}」
+      </div>
+      <div style="font-size:0.9rem;font-weight:600;margin-bottom:8px;">${a.note}</div>
+      <button class="btn-primary" style="padding:5px 10px;font-size:0.8rem;" onclick="jumpToAnno('${a.id}', ${a.page})">🎯 跳轉並高亮定位</button>
+    </div>
+  `).join("");
+}
+
+function jumpToAnno(id, page) {
+  closeAnnoDrawer();
+  goToPage(page);
+  setTimeout(() => {
+    const el = document.querySelector(`.user-anno[data-anno-id="${id}"]`);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("flash");
+      setTimeout(() => el.classList.remove("flash"), 1700);
+    }
+  }, 120);
+}
+
+function exportStandaloneHtml() {
+  const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const serialized = JSON.stringify(state.annotations);
+  const updatedHtml = rawHtml.replace(
+    /\/\* __EMBEDDED_ANNOTATIONS_START__ \*\/[\s\S]*?\/\* __EMBEDDED_ANNOTATIONS_END__ \*\//,
+    `/* __EMBEDDED_ANNOTATIONS_START__ */\nconst EMBEDDED_ANNOTATIONS = ${serialized};\n/* __EMBEDDED_ANNOTATIONS_END__ */`
+  );
+  const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `遺傳學考前衝刺手冊_含${state.annotations.length}則批註.html`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast("⬇ 已匯出含全部批註的獨立離線 HTML 檔案！");
+}
+
+/* =========================================================================
+   KEYBOARD & MOBILE SWIPE NAVIGATION
+   ========================================================================= */
+document.addEventListener("keydown", (e) => {
+  const tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "textarea" || e.target.isContentEditable) return;
+  if (e.key === "ArrowLeft") prevPage();
+  if (e.key === "ArrowRight") nextPage();
+});
+
+let touchStartX = 0, touchStartY = 0;
+document.addEventListener("touchstart", (e) => {
+  if (e.touches.length === 1) {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }
+}, { passive: true });
+
+document.addEventListener("touchend", (e) => {
+  if (e.changedTouches.length === 1) {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 75 && Math.abs(dy) < 50) {
+      if (dx > 0) prevPage();
+      else nextPage();
+    }
+  }
+}, { passive: true });
+
+/* =========================================================================
+   BOOT
+   ========================================================================= */
+window.onload = function () {
+  initStorage();
+  renderPage(state.currentPage || 1);
+};
+</script>
+</body>
+</html>
